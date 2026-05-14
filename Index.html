@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Transformación Literaria — Revista de Análisis Comparativo</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Source+Sans+3:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<style>
+  /* =============================================
+     CSS VARIABLES & RESET
+  ============================================= */
+  :root {
+    --color-primary: #1a1a1a;
+    --color-secondary: #3d3d3d;
+    --color-accent: #8b0000;
+    --color-accent-light: #a52020;
+    --color-bg: #fafaf8;
+    --color-surface: #ffffff;
+    --color-border: #d0ccc4;
+    --color-border-light: #e8e4de;
+    --color-muted: #767676;
+    --color-highlight: #f5f0e8;
+    --font-serif: 'EB Garamond', 'Libre Baskerville', Georgia, serif;
+    --font-body: 'Libre Baskerville', Georgia, serif;
+    --font-ui: 'Source Sans 3', sans-serif;
+    --max-width: 1100px;
+    --nav-height: 48px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--color-bg);
+    color: var(--color-primary);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--color-accent); text-decoration: none; }
+  a:hover { text-decoration: underline; color: var(--color-accent-light); }
+
+  /* =============================================
+     TOP INSTITUTIONAL BAR
+  ============================================= */
+  .inst-bar {
+    background: var(--color-primary);
+    color: #ccc;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    padding: 6px 0;
+    border-bottom: 2px solid var(--color-accent);
+  }
+  .inst-bar-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .inst-bar-logos {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .inst-logo-text {
+    font-weight: 600;
+    color: #e0ddd6;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .inst-sep { color: #555; }
+  .inst-bar-right {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .inst-bar-right a {
+    color: #bbb;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .inst-bar-right a:hover { color: #fff; text-decoration: none; }
+
+  /* =============================================
+     JOURNAL HEADER
+  ============================================= */
+  .journal-header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: 20px 0 0;
+  }
+  .journal-header-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .journal-title-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 16px;
+  }
+  .journal-cover-thumb {
+    width: 70px;
+    height: 90px;
+    background: linear-gradient(160deg, #8b0000 0%, #5c0000 100%);
+    border: 1px solid var(--color-border);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+  }
+  .journal-cover-thumb span {
+    color: rgba(255,255,255,0.85);
+    font-family: var(--font-serif);
+    font-size: 9px;
+    text-align: center;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
+  }
+  .journal-name-block h1 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--color-primary);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .journal-name-block h1 em {
+    font-style: italic;
+    color: var(--color-accent);
+  }
+  .journal-subtitle {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--color-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .journal-issn {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    color: var(--color-muted);
+  }
+  .journal-issn span { margin-right: 16px; }
+
+  /* =============================================
+     MAIN NAVIGATION
+  ============================================= */
+  .main-nav {
+    background: var(--color-primary);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .main-nav-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    justify-content: space-between;
+  }
+  .nav-links {
+    display: flex;
+    align-items: stretch;
+    list-style: none;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .nav-links li { position: relative; }
+  .nav-links > li > a,
+  .nav-links > li > button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 16px;
+    height: var(--nav-height);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #d8d4cc;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .nav-links > li > a:hover,
+  .nav-links > li > button:hover,
+  .nav-links > li.active > a {
+    background: var(--color-accent);
+    color: #fff;
+    text-decoration: none;
+  }
+  .nav-links > li.active > a {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  /* Dropdown */
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-accent);
+    min-width: 220px;
+    z-index: 200;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    list-style: none;
+  }
+  .nav-links li:hover .dropdown-menu { display: block; }
+  .dropdown-menu li a {
+    display: block;
+    padding: 10px 16px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: var(--color-secondary);
+    border-bottom: 1px solid var(--color-border-light);
+    transition: background 0.12s;
+  }
+  .dropdown-menu li a:hover {
+    background: var(--color-highlight);
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+  .dropdown-menu li:last-child a { border-bottom: none; }
+
+  /* Search */
+  .nav-search {
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 6px;
+  }
+  .nav-search input {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 2px;
+    width: 160px;
+    outline: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .nav-search input::placeholder { color: rgba(255,255,255,0.4); }
+  .nav-search input:focus {
+    background: rgba(255,255,255,0.16);
+    border-color: rgba(255,255,255,0.4);
+  }
+  .nav-search button {
+    background: none;
+    border: none;
+    color: #bbb;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px;
+  }
+  .nav-search button:hover { color: #fff; }
+
+  /* Hamburger */
+  .nav-hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: #ccc;
+    font-size: 22px;
+    padding: 0 16px;
+    height: var(--nav-height);
+    cursor: pointer;
+    align-items: center;
+  }
+
+  /* =============================================
+     LAYOUT
+  ============================================= */
+  .page-content {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 32px 20px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 40px;
+    align-items: start;
+  }
+
+  /* =============================================
+     SECTIONS (SPA routing)
+  ============================================= */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* =============================================
+     HOME PAGE
+  ============================================= */
+  .home-intro {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-accent);
+    padding: 24px 28px;
+    margin-bottom: 32px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--color-secondary);
+  }
+  .home-intro strong { color: var(--color-primary); }
+
+  .issue-box {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    margin-bottom: 32px;
+  }
+  .issue-box-header {
+    background: var(--color-primary);
+    color: #fff;
+    padding: 10px 20px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .issue-box-body {
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .issue-cover {
+    width: 90px;
+    min-width: 90px;
+    height: 118px;
+    background: linear-gradient(150deg, #8b0000 0%, #3d0000 100%);
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .issue-cover:hover { opacity: 0.85; }
+  .issue-cover span {
+    color: rgba(255,255,255,0.8);
+    font-family: var(--font-serif);
+    font-size: 9.5px;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .issue-meta h2 {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+    color: var(--color-primary);
+  }
+  .issue-meta .vol-label {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--color-muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .issue-meta p {
+    font-size: 13.5px;
+    color: var(--color-secondary);
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+  .issue-meta .pub-date {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--color-muted);
+    margin-top: 8px;
+  }
+
+  /* =============================================
+     ARTICLE LISTING
+  ============================================= */
+  .section-label {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-surface);
+    background: var(--color-accent);
+    padding: 5px 12px;
+    display: inline-block;
+    margin-bottom: 0;
+  }
+  .articles-section {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    margin-bottom: 24px;
+  }
+  .articles-section-header {
+    background: var(--color-highlight);
+    border-bottom: 2px solid var(--color-accent);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .articles-section-header h3 {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+  .article-item {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--color-border-light);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: start;
+  }
+  .article-item:last-child { border-bottom: none; }
+  .article-item:hover { background: var(--color-highlight); }
+  .article-title {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--color-accent);
+    cursor: pointer;
+    margin-bottom: 4px;
+  }
+  .article-title:hover { text-decoration: underline; }
+  .article-author {
+    font-family: var(--font-ui);
+    font-size: 12.5px;
+    color: var(--color-secondary);
+    margin-bottom: 3px;
+  }
+  .article-pages {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    color: var(--color-muted);
+  }
+  .article-links {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .article-links a, .article-links span {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+    white-space: nowrap;
+  }
+  .article-links a:hover, .article-links span:hover {
+    background: var(--color-accent);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  /* =============================================
+     SIDEBAR
+  ============================================= */
+  .sidebar-block {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    margin-bottom: 20px;
+  }
+  .sidebar-block-header {
+    background: var(--color-primary);
+    color: #fff;
+    padding: 8px 14px;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .sidebar-block-body { padding: 14px; }
+  .sidebar-block-body p {
+    font-size: 13px;
+    color: var(--color-secondary);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .sidebar-block-body p:last-child { margin-bottom: 0; }
+  .archive-list { list-style: none; }
+  .archive-list li {
+    border-bottom: 1px solid var(--color-border-light);
+    padding: 7px 0;
+  }
+  .archive-list li:last-child { border-bottom: none; }
+  .archive-list a {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: var(--color-accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .archive-list a:hover { text-decoration: underline; }
+  .archive-badge {
+    background: var(--color-highlight);
+    border: 1px solid var(--color-border);
+    font-size: 10px;
+    padding: 2px 6px;
+    color: var(--color-muted);
+    border-radius: 2px;
+  }
+  .index-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge {
+    background: var(--color-highlight);
+    border: 1px solid var(--color-border);
+    font-family: var(--font-ui);
+    font-size: 10px;
+    padding: 4px 8px;
+    color: var(--color-secondary);
+    letter-spacing: 0.04em;
+  }
+
+  /* =============================================
+     PAGE HEADERS
+  ============================================= */
+  .page-header {
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--color-border);
+  }
+  .page-header h2 {
+    font-family: var(--font-serif);
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 6px;
+  }
+  .page-header .breadcrumb {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--color-muted);
+  }
+  .page-header .breadcrumb a { color: var(--color-accent); }
+
+  /* =============================================
+     ABOUT PAGE
+  ============================================= */
+  .about-intro {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--color-secondary);
+    margin-bottom: 32px;
+    padding: 20px 24px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-accent);
+  }
+  .team-section-title {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin: 32px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .member-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .member-card-header {
+    background: var(--color-primary);
+    padding: 14px 20px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .member-name {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #fff;
+    font-style: italic;
+  }
+  .member-role {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+  .member-card-body { padding: 20px; }
+  .member-card-body h4 {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 10px;
+    margin-top: 16px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+  .member-card-body h4:first-child { margin-top: 0; }
+  .member-card-body p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--color-secondary);
+    margin-bottom: 10px;
+  }
+  .member-card-body p:last-child { margin-bottom: 0; }
+  .theory-source {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--color-muted);
+    font-style: italic;
+    margin-top: 6px;
+  }
+
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .work-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: 16px;
+    transition: border-color 0.2s;
+  }
+  .work-card:hover { border-color: var(--color-accent); }
+  .work-card-label {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .work-card h4 {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+    font-style: italic;
+  }
+  .work-card-author {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--color-muted);
+  }
+
+  /* =============================================
+     RESEÑAS
+  ============================================= */
+  .resena-item {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    border-left: 3px solid var(--color-border);
+    transition: border-left-color 0.2s;
+  }
+  .resena-item:hover { border-left-color: var(--color-accent); }
+  .resena-item h3 {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-style: italic;
+    margin-bottom: 4px;
+    color: var(--color-accent);
+    cursor: pointer;
+  }
+  .resena-item h3:hover { text-decoration: underline; }
+  .resena-author {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--color-secondary);
+    margin-bottom: 8px;
+  }
+  .resena-excerpt {
+    font-size: 13.5px;
+    color: var(--color-secondary);
+    line-height: 1.7;
+  }
+
+  /* =============================================
+     NUMERO ACTUAL FULL PAGE
+  ============================================= */
+  .issue-full-header {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: 24px;
+    margin-bottom: 28px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .issue-full-cover {
+    width: 110px;
+    min-width: 110px;
+    height: 144px;
+    background: linear-gradient(150deg, #8b0000 0%, #3d0000 100%);
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    flex-shrink: 0;
+  }
+  .issue-full-cover span {
+    color: rgba(255,255,255,0.82);
+    font-family: var(--font-serif);
+    font-size: 10px;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .issue-full-meta h2 {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+  }
+  .issue-full-meta .vol {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--color-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .issue-full-meta p {
+    font-size: 14px;
+    color: var(--color-secondary);
+    line-height: 1.75;
+  }
+
+  /* =============================================
+     MODAL
+  ============================================= */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--color-surface);
+    max-width: 680px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    border-top: 4px solid var(--color-accent);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.25);
+  }
+  .modal-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .modal-header h3 {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--color-primary);
+  }
+  .modal-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--color-muted);
+    flex-shrink: 0;
+    line-height: 1;
+    padding: 0;
+  }
+  .modal-close:hover { color: var(--color-primary); }
+  .modal-body { padding: 20px 24px; }
+  .modal-author {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: var(--color-secondary);
+    margin-bottom: 14px;
+  }
+  .modal-abstract-label {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 8px;
+  }
+  .modal-abstract {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--color-secondary);
+    margin-bottom: 16px;
+  }
+  .modal-keywords-label {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 8px;
+  }
+  .modal-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .kw-tag {
+    background: var(--color-highlight);
+    border: 1px solid var(--color-border);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    padding: 3px 8px;
+    color: var(--color-secondary);
+  }
+  .modal-actions {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border-light);
+    display: flex;
+    gap: 10px;
+  }
+  .btn-pdf {
+    background: var(--color-accent);
+    color: #fff;
+    border: none;
+    padding: 9px 18px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-pdf:hover { background: var(--color-accent-light); }
+  .btn-xml {
+    background: var(--color-highlight);
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+    padding: 9px 18px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-xml:hover { background: var(--color-border); }
+
+  /* =============================================
+     FOOTER
+  ============================================= */
+  .site-footer {
+    background: var(--color-primary);
+    color: rgba(255,255,255,0.65);
+    padding: 40px 0 20px;
+    margin-top: 48px;
+    border-top: 3px solid var(--color-accent);
+  }
+  .footer-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 32px;
+  }
+  .footer-col h4 {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+  .footer-col p, .footer-col li {
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.55);
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { padding: 3px 0; }
+  .footer-col a { color: rgba(255,255,255,0.55); }
+  .footer-col a:hover { color: rgba(255,255,255,0.9); text-decoration: none; }
+  .footer-bottom {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 16px 20px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .footer-bottom p {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.04em;
+  }
+  .footer-open-access {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+  }
+  .oa-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--color-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--color-accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* =============================================
+     RESPONSIVE
+  ============================================= */
+  @media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; }
+    .sidebar { order: -1; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .nav-links.mobile-open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: var(--nav-height);
+      left: 0; right: 0;
+      background: var(--color-primary);
+      z-index: 300;
+      border-top: 2px solid var(--color-accent);
+    }
+    .nav-links.mobile-open > li > a,
+    .nav-links.mobile-open > li > button {
+      height: auto;
+      padding: 12px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .dropdown-menu { position: static; border-top: none; box-shadow: none; }
+    .nav-links.mobile-open li:hover .dropdown-menu { display: none; }
+    .nav-search { padding: 10px 20px; }
+    .nav-search input { width: 100%; }
+    .journal-title-block { flex-direction: column; gap: 12px; }
+    .journal-name-block h1 { font-size: 1.5rem; }
+    .issue-box-body { flex-direction: column; }
+    .footer-inner { grid-template-columns: 1fr; gap: 20px; }
+    .issue-full-header { flex-direction: column; }
+    .main-nav-inner { flex-wrap: wrap; position: relative; }
+  }
+
+  @media (max-width: 480px) {
+    .article-item { grid-template-columns: 1fr; }
+    .article-links { margin-top: 6px; }
+    .member-card-header { flex-direction: column; gap: 4px; }
+  }
+
+  /* Utilities */
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  .mt-8 { margin-top: 8px; }
+  .mb-0 { margin-bottom: 0; }
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin: 24px 0;
+  }
+
+
+  /* Full essay view + removed nonfunctional controls */
+  .article-links, .modal-actions, .nav-search { display: none !important; }
+  .modal { max-width: 860px; }
+  .modal-fulltext-label {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin: 18px 0 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border-light);
+  }
+  .modal-fulltext h4 {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin: 18px 0 8px;
+  }
+  .modal-fulltext p {
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--color-secondary);
+    margin-bottom: 12px;
+    text-align: justify;
+  }
+
+  /* Notification bar */
+  .notice-bar {
+    background: var(--color-highlight);
+    border-bottom: 1px solid var(--color-border);
+    padding: 10px 20px;
+    font-family: var(--font-ui);
+    font-size: 12.5px;
+    color: var(--color-secondary);
+    text-align: center;
+  }
+  .notice-bar strong { color: var(--color-accent); }
+
+
+  /* Fix interactivo: todo lo clickeable se siente clickeable */
+  .article-item[role="button"], [data-nav], .issue-cover { cursor: pointer; }
+  .article-item[role="button"]:focus, [data-nav]:focus {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .modal { max-width: 880px; }
+</style>
+</head>
+<body>
+<!-- =================== INSTITUTIONAL TOP BAR =================== -->
+<div class="inst-bar" role="banner">
+<div class="inst-bar-inner">
+<div class="inst-bar-logos">
+<span class="inst-logo-text">IB — Lengua A: Lengua y Literatura</span>
+<span class="inst-sep">|</span>
+<span style="font-size:11px; color:#888;">Proyecto de Investigación · Prueba 2</span>
+</div>
+<div class="inst-bar-right">
+<a data-nav="acerca" href="#acerca" onclick="navigate('acerca')">Acceso abierto</a>
+<span class="inst-sep">|</span>
+<a data-nav="acerca" href="#acerca" onclick="navigate('acerca')">Contacto</a>
+</div>
+</div>
+</div>
+<!-- =================== JOURNAL HEADER =================== -->
+<header class="journal-header" id="top">
+<div class="journal-header-inner">
+<div class="journal-title-block">
+<div class="journal-cover-thumb">
+<span>Transformación<br/>Literaria<br/>—<br/>Revista de<br/>Análisis<br/>Comparativo</span>
+</div>
+<div class="journal-name-block">
+<h1><em>Transformación Literaria</em></h1>
+<p class="journal-subtitle">Revista de Análisis Comparativo · Lengua A: Lengua y Literatura</p>
+<p class="journal-issn">
+<span>ISSN (digital): 2025-TLRX</span>
+<span>Vol. 1, Núm. 1 · 2025</span>
+<span>Acceso abierto</span>
+</p>
+</div>
+</div>
+</div>
+</header>
+<!-- =================== MAIN NAVIGATION =================== -->
+<nav aria-label="Navegación principal" class="main-nav" role="navigation">
+<div class="main-nav-inner">
+<ul class="nav-links" id="nav-links" role="list">
+<li class="active" id="nav-inicio">
+<a data-nav="inicio" href="#inicio" onclick="navigate('inicio')">Inicio</a>
+</li>
+<li id="nav-actual">
+<a data-nav="actual" href="#actual" onclick="navigate('actual')">Número Actual</a>
+</li>
+<li id="nav-articulos">
+<a data-nav="articulos" href="#articulos" onclick="navigate('articulos')">Artículos</a>
+</li>
+<li id="nav-resenas">
+<a data-nav="resenas" href="#resenas" onclick="navigate('resenas')">Reseñas</a>
+</li>
+<li id="nav-directorio">
+<a data-nav="directorio" href="#directorio" onclick="navigate('directorio')">Directorio</a>
+</li>
+<li id="nav-acerca">
+<a aria-haspopup="true" data-nav="acerca" href="#acerca">Acerca de ▾</a>
+<ul class="dropdown-menu" role="list">
+<li><a data-nav="acerca" href="#acerca" onclick="navigate('acerca')">Sobre la revista</a></li>
+<li><a data-nav="acerca" href="#acerca" onclick="navigate('acerca')">Equipo editorial</a></li>
+<li><a data-nav="acerca" href="#acerca" onclick="navigate('acerca')">Protocolos de investigación</a></li>
+<li><a data-nav="acerca" href="#acerca" onclick="navigate('acerca')">Marco teórico del proyecto</a></li>
+<li><a data-nav="acerca" href="#acerca" onclick="navigate('acerca')">Política de acceso abierto</a></li>
+</ul>
+</li>
+</ul>
+<button aria-label="Menú" class="nav-hamburger" id="hamburger" onclick="toggleMenu()">☰</button>
+</div>
+</nav>
+<!-- =================== NOTICE BAR =================== -->
+<div class="notice-bar" id="notice-bar">
+<strong>Número actual:</strong> Vol. 1, Núm. 1 (2025) — Dossier: Transformación en el espacio y los personajes
+   ·  <a data-nav="actual" href="#actual" onclick="navigate('actual')">Ver número completo →</a>
+</div>
+<!-- =================== MAIN CONTENT =================== -->
+<main class="page-content" id="main-content" role="main">
+<!-- ===== INICIO ===== -->
+<div class="section active" id="section-inicio">
+<div class="two-col">
+<div class="main-col">
+<div class="home-intro">
+<strong><em>Transformación Literaria</em></strong> es una revista de acceso abierto orientada a la difusión del análisis comparativo de obras literarias y cinematográficas desde enfoques teórico-narrativos. El proyecto examina el concepto de <strong>transformación</strong> como eje articulador de la identidad de los personajes, el espacio narrativo y el tiempo en obras del género fantástico y distópico. La revista publica ensayos comparativos, protocolos de investigación, marcos teórico-conceptuales y reseñas críticas producidos en el contexto del Programa del Diploma del <em>Bachillerato Internacional</em>, Lengua A: Lengua y Literatura.
+        </div>
+<!-- Current issue preview -->
+<div class="issue-box">
+<div class="issue-box-header">Número Actual</div>
+<div class="issue-box-body">
+<div aria-label="Ver número actual" class="issue-cover" data-nav="actual" onclick="navigate('actual')" role="button" tabindex="0">
+<span>Vol. 1<br/>Núm. 1<br/>— 2025 —<br/>Transformación<br/>Literaria</span>
+</div>
+<div class="issue-meta">
+<p class="vol-label">Vol. 1, Núm. 1 (2025)</p>
+<h2>Transformación en el espacio y los personajes</h2>
+<p>Este número inaugural presenta un <strong>dossier</strong> centrado en el análisis comparativo de la transformación como concepto clave en obras del género fantástico. Los ensayos examinan El mago de Oz (Baum, 1900), Alicia en el país de las maravillas (Burton, 2010) y Los juegos del hambre (Collins, 2008), articulando las variables teóricas de personaje, espacio y tiempo desde marcos narratológicos contemporáneos.</p>
+<p class="pub-date"><strong>Publicado:</strong> 2025  ·  <a data-nav="actual" href="#actual" onclick="navigate('actual')">Ver número completo →</a></p>
+</div>
+</div>
+</div>
+<!-- Articles preview -->
+<div class="articles-section">
+<div class="articles-section-header">
+<span class="section-label">Presentación</span>
+</div>
+<div aria-label="Abrir ensayo completo" class="article-item" data-article-id="present" onclick="openModal('present')" role="button" tabindex="0"><div><div class="article-title">Protocolo de investigación: Transformación en el espacio y los personajes</div><div class="article-author">Regina Carrillo Plata</div><div class="article-pages">pp. 1–9</div></div></div></div>
+<div class="articles-section">
+<div class="articles-section-header">
+<span class="section-label">Dossier</span>
+<h3>Ensayos Comparativos</h3>
+</div>
+<div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a1" onclick="openModal('a1')" role="button" tabindex="0"><div><div class="article-title">El espacio como catalizador de la transformación: El mago de Oz y Alicia en el país de las maravillas</div><div class="article-author">Fernanda Valdez Romero</div><div class="article-pages">pp. 10–19</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a2" onclick="openModal('a2')" role="button" tabindex="0"><div><div class="article-title">La transformación de la perspectiva de los personajes en El mago de Oz y Alicia en el país de las maravillas</div><div class="article-author">Natalia González Hefferan</div><div class="article-pages">pp. 20–29</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a3" onclick="openModal('a3')" role="button" tabindex="0"><div><div class="article-title">Tiempo y transformación: análisis comparativo de Alicia en el País de las Maravillas y El mago de Oz</div><div class="article-author">Natalia Virginia Malfavon Angulo</div><div class="article-pages">pp. 30–39</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a4" onclick="openModal('a4')" role="button" tabindex="0"><div><div class="article-title">Cómo la transformación construye a los personajes y el espacio en Alicia en el país de las maravillas y Los juegos del hambre</div><div class="article-author">Chantal Talavera Esparza</div><div class="article-pages">pp. 40–49</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a5" onclick="openModal('a5')" role="button" tabindex="0"><div><div class="article-title">Alicia en el país de las maravillas y Los juegos del hambre: transformación, personaje y espacio</div><div class="article-author">Montserrat Amozorrutia Castañeda</div><div class="article-pages">pp. 50–59</div></div></div></div>
+<div class="articles-section">
+<div class="articles-section-header">
+<span class="section-label">Artículos</span>
+<h3>Ensayos del equipo editorial</h3>
+</div>
+<div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a6" onclick="openModal('a6')" role="button" tabindex="0"><div><div class="article-title">La relación entre la transformación de los personajes y el espacio en Alicia en el país de las maravillas y Los juegos del hambre</div><div class="article-author">Miranda Osorio Martínez</div><div class="article-pages">pp. 10–19</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a7" onclick="openModal('a7')" role="button" tabindex="0"><div><div class="article-title">La transformación del personaje a través del espacio en Alicia en el país de las maravillas y Los juegos del hambre</div><div class="article-author">Isabella Zermeño Uribe</div><div class="article-pages">pp. 20–29</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a8" onclick="openModal('a8')" role="button" tabindex="0"><div><div class="article-title">Transformación en el espacio y los personajes: un análisis comparativo de El mago de Oz y Alicia en el país de las maravillas</div><div class="article-author">Regina Carrillo Plata</div><div class="article-pages">pp. 30–39</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a9" onclick="openModal('a9')" role="button" tabindex="0"><div><div class="article-title">La relación entre la transformación de los personajes y el espacio en Alice in Wonderland y The Hunger Games</div><div class="article-author">Natalia Berthier</div><div class="article-pages">Vol. 1, Núm. 1 · 2025</div></div></div></div>
+</div><!-- /main-col -->
+<!-- SIDEBAR -->
+<aside aria-label="Información de la revista" class="sidebar">
+<div class="sidebar-block">
+<div class="sidebar-block-header">Sobre la Revista</div>
+<div class="sidebar-block-body">
+<p><em>Transformación Literaria</em> es una publicación estudiantil de acceso abierto producida en el marco del Bachillerato Internacional.</p>
+<p>Publica ensayos comparativos, protocolos de investigación y marcos teórico-conceptuales sometidos a proceso de revisión académica.</p>
+<p><strong>Periodicidad:</strong> Anual<br/>
+<strong>Idioma:</strong> Español<br/>
+<strong>Acceso:</strong> Abierto y gratuito</p>
+</div>
+</div>
+<div class="sidebar-block">
+<div class="sidebar-block-header">Archivos</div>
+<div class="sidebar-block-body">
+<ul class="archive-list">
+<li><a data-nav="actual" href="#actual" onclick="navigate('actual')">Vol. 1, Núm. 1 (2025) <span class="archive-badge">Actual</span></a></li>
+<li><a href="#">Vol. 1, Núm. 2 (2026) <span class="archive-badge">Próximo</span></a></li>
+</ul>
+</div>
+</div>
+<div class="sidebar-block">
+<div class="sidebar-block-header">Concepto Clave</div>
+<div class="sidebar-block-body">
+<p style="font-family:var(--font-serif); font-size:17px; font-style:italic; color:var(--color-accent); text-align:center; padding: 8px 0;">Transformación</p>
+<p>El proceso mediante el cual un personaje, un espacio o una situación narrativa experimenta un cambio sustancial a lo largo del relato: físico, emocional, identitario o simbólico.</p>
+</div>
+</div>
+<div class="sidebar-block">
+<div class="sidebar-block-header">Obras Estudiadas</div>
+<div class="sidebar-block-body">
+<ul class="archive-list">
+<li><a href="#">El mago de Oz — L. F. Baum (1900)</a></li>
+<li><a href="#">Alicia en el país de las maravillas — T. Burton (2010)</a></li>
+<li><a href="#">Los juegos del hambre — S. Collins (2008)</a></li>
+</ul>
+</div>
+</div>
+<div class="sidebar-block">
+<div class="sidebar-block-header">Indización</div>
+<div class="sidebar-block-body">
+<div class="index-badges">
+<span class="badge">Literatura Comparada</span>
+<span class="badge">Narratología</span>
+<span class="badge">Análisis Literario</span>
+<span class="badge">Género Fantástico</span>
+<span class="badge">IB Diploma</span>
+</div>
+</div>
+</div>
+</aside>
+</div><!-- /two-col -->
+</div><!-- /section-inicio -->
+<!-- ===== NÚMERO ACTUAL ===== -->
+<div class="section" id="section-actual">
+<div class="page-header">
+<h2>Número Actual</h2>
+<p class="breadcrumb"><a data-nav="inicio" href="#inicio" onclick="navigate('inicio')">Inicio</a> › Número Actual</p>
+</div>
+<div class="issue-full-header">
+<div class="issue-full-cover">
+<span>Transformación<br/>Literaria<br/>—<br/>Vol. 1 · Núm. 1<br/>2025</span>
+</div>
+<div class="issue-full-meta">
+<p class="vol">Vol. 1, Núm. 1 (2025)</p>
+<h2>Transformación en el espacio y los personajes</h2>
+<p>Este número inaugural reúne los ensayos comparativos elaborados por el equipo editorial en torno al concepto clave de <strong>transformación</strong>, examinado a través de las variables teóricas de personaje, espacio y tiempo en tres obras del género fantástico y distópico. El dossier articula perspectivas de Bajtín, Campbell, Ricoeur, Forster, Propp, Bachelard y otros teóricos de la narratología contemporánea.</p>
+<p style="margin-top:10px; font-size:13px; color:var(--color-muted);">
+<strong>Publicado:</strong> 2025  ·  
+          <strong>Término de instrucción:</strong> Comparar y Contrastar
+        </p>
+</div>
+</div>
+<div class="articles-section">
+<div class="articles-section-header"><span class="section-label">Presentación</span></div>
+<div aria-label="Abrir ensayo completo" class="article-item" data-article-id="present" onclick="openModal('present')" role="button" tabindex="0"><div><div class="article-title">Protocolo de investigación: Transformación en el espacio y los personajes</div><div class="article-author">Regina Carrillo Plata</div><div class="article-pages">pp. 1–9</div></div></div></div>
+<div class="articles-section">
+<div class="articles-section-header"><span class="section-label">Dossier</span><h3>Ensayos Comparativos</h3></div>
+<div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a1" onclick="openModal('a1')" role="button" tabindex="0"><div><div class="article-title">El espacio como catalizador de la transformación: El mago de Oz y Alicia en el país de las maravillas</div><div class="article-author">Fernanda Valdez Romero</div><div class="article-pages">pp. 10–19</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a2" onclick="openModal('a2')" role="button" tabindex="0"><div><div class="article-title">La transformación de la perspectiva de los personajes en El mago de Oz y Alicia en el país de las maravillas</div><div class="article-author">Natalia González Hefferan</div><div class="article-pages">pp. 20–29</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a3" onclick="openModal('a3')" role="button" tabindex="0"><div><div class="article-title">Tiempo y transformación: análisis comparativo de Alicia en el País de las Maravillas y El mago de Oz</div><div class="article-author">Natalia Virginia Malfavon Angulo</div><div class="article-pages">pp. 30–39</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a4" onclick="openModal('a4')" role="button" tabindex="0"><div><div class="article-title">Cómo la transformación construye a los personajes y el espacio en Alicia en el país de las maravillas y Los juegos del hambre</div><div class="article-author">Chantal Talavera Esparza</div><div class="article-pages">pp. 40–49</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a5" onclick="openModal('a5')" role="button" tabindex="0"><div><div class="article-title">Alicia en el país de las maravillas y Los juegos del hambre: transformación, personaje y espacio</div><div class="article-author">Montserrat Amozorrutia Castañeda</div><div class="article-pages">pp. 50–59</div></div></div></div>
+<div class="articles-section">
+<div class="articles-section-header"><span class="section-label">Artículos</span></div>
+<div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a6" onclick="openModal('a6')" role="button" tabindex="0"><div><div class="article-title">La relación entre la transformación de los personajes y el espacio en Alicia en el país de las maravillas y Los juegos del hambre</div><div class="article-author">Miranda Osorio Martínez</div><div class="article-pages">pp. 10–19</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a7" onclick="openModal('a7')" role="button" tabindex="0"><div><div class="article-title">La transformación del personaje a través del espacio en Alicia en el país de las maravillas y Los juegos del hambre</div><div class="article-author">Isabella Zermeño Uribe</div><div class="article-pages">pp. 20–29</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a8" onclick="openModal('a8')" role="button" tabindex="0"><div><div class="article-title">Transformación en el espacio y los personajes: un análisis comparativo de El mago de Oz y Alicia en el país de las maravillas</div><div class="article-author">Regina Carrillo Plata</div><div class="article-pages">pp. 30–39</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a9" onclick="openModal('a9')" role="button" tabindex="0"><div><div class="article-title">La relación entre la transformación de los personajes y el espacio en Alice in Wonderland y The Hunger Games</div><div class="article-author">Natalia Berthier</div><div class="article-pages">Vol. 1, Núm. 1 · 2025</div></div></div></div>
+<div class="articles-section">
+<div class="articles-section-header"><span class="section-label">Protocolos de Investigación</span></div>
+<div aria-label="Abrir ensayo completo" class="article-item" data-article-id="present" onclick="openModal('present')" role="button" tabindex="0"><div><div class="article-title">Protocolo de investigación: Transformación en el espacio y los personajes</div><div class="article-author">Regina Carrillo Plata</div><div class="article-pages">pp. 91–120</div></div></div></div>
+</div><!-- /section-actual -->
+<!-- ===== ARTÍCULOS ===== -->
+<div class="section" id="section-articulos">
+<div class="page-header">
+<h2>Artículos</h2>
+<p class="breadcrumb"><a data-nav="inicio" href="#inicio" onclick="navigate('inicio')">Inicio</a> › Artículos</p>
+</div>
+<div class="articles-section">
+<div class="articles-section-header"><span class="section-label">Ensayos Comparativos — Vol. 1, Núm. 1 (2025)</span></div>
+<div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a1" onclick="openModal('a1')" role="button" tabindex="0"><div><div class="article-title">El espacio como catalizador de la transformación: El mago de Oz y Alicia en el país de las maravillas</div><div class="article-author">Fernanda Valdez Romero</div><div class="article-pages">Vol. 1, Núm. 1 · 2025</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a2" onclick="openModal('a2')" role="button" tabindex="0"><div><div class="article-title">La transformación de la perspectiva de los personajes en El mago de Oz y Alicia en el país de las maravillas</div><div class="article-author">Natalia González Hefferan</div><div class="article-pages">Vol. 1, Núm. 1 · 2025</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a3" onclick="openModal('a3')" role="button" tabindex="0"><div><div class="article-title">Tiempo y transformación: análisis comparativo de Alicia en el País de las Maravillas y El mago de Oz</div><div class="article-author">Natalia Virginia Malfavon Angulo</div><div class="article-pages">Vol. 1, Núm. 1 · 2025</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a4" onclick="openModal('a4')" role="button" tabindex="0"><div><div class="article-title">Cómo la transformación construye a los personajes y el espacio en Alicia en el país de las maravillas y Los juegos del hambre</div><div class="article-author">Chantal Talavera Esparza</div><div class="article-pages">Vol. 1, Núm. 1 · 2025</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a5" onclick="openModal('a5')" role="button" tabindex="0"><div><div class="article-title">Alicia en el país de las maravillas y Los juegos del hambre: transformación, personaje y espacio</div><div class="article-author">Montserrat Amozorrutia Castañeda</div><div class="article-pages">Vol. 1, Núm. 1 · 2025</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a6" onclick="openModal('a6')" role="button" tabindex="0"><div><div class="article-title">La relación entre la transformación de los personajes y el espacio en Alicia en el país de las maravillas y Los juegos del hambre</div><div class="article-author">Miranda Osorio Martínez</div><div class="article-pages">Vol. 1, Núm. 1 · 2025</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a7" onclick="openModal('a7')" role="button" tabindex="0"><div><div class="article-title">La transformación del personaje a través del espacio en Alicia en el país de las maravillas y Los juegos del hambre</div><div class="article-author">Isabella Zermeño Uribe</div><div class="article-pages">Vol. 1, Núm. 1 · 2025</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a8" onclick="openModal('a8')" role="button" tabindex="0"><div><div class="article-title">Transformación en el espacio y los personajes: un análisis comparativo de El mago de Oz y Alicia en el país de las maravillas</div><div class="article-author">Regina Carrillo Plata</div><div class="article-pages">Vol. 1, Núm. 1 · 2025</div></div></div><div aria-label="Abrir ensayo completo" class="article-item" data-article-id="a9" onclick="openModal('a9')" role="button" tabindex="0"><div><div class="article-title">La relación entre la transformación de los personajes y el espacio en Alice in Wonderland y The Hunger Games</div><div class="article-author">Natalia Berthier</div><div class="article-pages">Vol. 1, Núm. 1 · 2025</div></div></div></div>
+<!-- Placeholder for future issues -->
+</div><!-- /section-articulos -->
+<!-- ===== RESEÑAS ===== -->
+<div class="section" id="section-resenas">
+<div class="page-header">
+<h2>Reseñas</h2>
+<p class="breadcrumb"><a data-nav="inicio" href="#inicio" onclick="navigate('inicio')">Inicio</a> › Reseñas</p>
+</div>
+<p style="font-size:14px; color:var(--color-secondary); margin-bottom:24px; line-height:1.75; background:var(--color-surface); padding:14px 18px; border:1px solid var(--color-border);">
+      La sección de reseñas publica valoraciones críticas de las obras estudiadas en el proyecto de investigación, con atención particular a su relevancia teórica para el análisis de la transformación en la narrativa fantástica y distópica.
+    </p>
+<div class="resena-item">
+<h3 data-article-id="r1" onclick="openModal('r1')">El mago de Oz — Lyman Frank Baum (Alianza Editorial, 2014)</h3>
+<div class="resena-author">Reseña de Regina Carrillo Plata</div>
+<p class="resena-excerpt">La novela de Baum construye un espacio fantástico cromáticamente codificado cuya función no es decorativa sino estructuralmente transformadora: cada región de Oz impone a Dorothy una prueba que activa una capacidad latente, haciendo del recorrido geográfico una cartografía de la identidad en proceso de formación...</p>
+</div>
+<div class="resena-item">
+<h3 data-article-id="r2" onclick="openModal('r2')">Alice in Wonderland — Tim Burton, dir. (Walt Disney Pictures, 2010)</h3>
+<div class="resena-author">Reseña de Natalia González Hefferan</div>
+<p class="resena-excerpt">La reinterpretación de Burton desplaza el eje de la aventura lúdica hacia una crisis de identidad existencial: Alicia regresa a Underland sin recordarlo, y los cambios físicos constantes —crecer, encoger— funcionan como correlato visual del proceso de autoconocimiento de una joven de diecinueve años ante las expectativas sociales...</p>
+</div>
+<div class="resena-item">
+<h3 data-article-id="r3" onclick="openModal('r3')">Los juegos del hambre — Suzanne Collins (Scholastic, 2008)</h3>
+<div class="resena-author">Reseña del Equipo Editorial</div>
+<p class="resena-excerpt">La arena de los Juegos del Hambre funciona, en el sentido foucaultiano, como un dispositivo de control que regula el comportamiento de los participantes. La transformación de Katniss no surge de la introspección sino de la adaptación a condiciones de violencia extrema, haciendo del espacio un agente determinante en la construcción del personaje...</p>
+</div>
+<div class="resena-item" style="border-left-color:var(--color-border-light); opacity:0.65;">
+<h3>Morfología del cuento — Vladimir Propp (Akal, 1985) — <em>Próximamente</em></h3>
+<div class="resena-author">Reseña en preparación</div>
+<p class="resena-excerpt">El texto fundacional de Propp sobre las funciones narrativas y su relevancia para el análisis de los personajes en las obras del dossier...</p>
+</div>
+</div><!-- /section-resenas -->
+<!-- ===== ACERCA DE ===== -->
+<div class="section" id="section-acerca">
+<div class="page-header">
+<h2>Acerca de la Revista</h2>
+<p class="breadcrumb"><a data-nav="inicio" href="#inicio" onclick="navigate('inicio')">Inicio</a> › Acerca de</p>
+</div>
+<div class="about-intro">
+<strong><em>Transformación Literaria. Revista de Análisis Comparativo</em></strong> surge como proyecto editorial colectivo en el marco de la asignatura Lengua A: Lengua y Literatura del Bachillerato Internacional. La revista tiene como propósito central la difusión de investigaciones en torno al concepto de <strong>transformación</strong> como eje articulador de obras literarias y cinematográficas del género fantástico y distópico.<br/><br/>
+      El proyecto adopta la forma de una revista académica de acceso abierto para cumplir simultáneamente una función intelectual —el análisis riguroso y comparativo de textos— y una función creativa y de servicio, en tanto el producto editorial es capaz de circular entre lectores interesados en la crítica literaria y motivar el pensamiento crítico en otras comunidades de aprendizaje. La publicación examina cómo los mundos fantásticos operan como cronotopos activos —en el sentido de Bajtín— que condicionan la transformación identitaria de los personajes, y cómo las decisiones estéticas de cada obra configuran modalidades distintas de entender el cambio humano.
+    </div>
+<!-- Works studied -->
+<p class="team-section-title">Obras del Corpus de Investigación</p>
+<div class="works-grid">
+<div class="work-card">
+<div class="work-card-label">Novela · 1900</div>
+<h4>El mago de Oz</h4>
+<div class="work-card-author">Lyman Frank Baum</div>
+</div>
+<div class="work-card">
+<div class="work-card-label">Película · 2010</div>
+<h4>Alice in Wonderland</h4>
+<div class="work-card-author">Tim Burton (dir.) · Walt Disney Pictures</div>
+</div>
+<div class="work-card">
+<div class="work-card-label">Novela · 2008</div>
+<h4>Los juegos del hambre</h4>
+<div class="work-card-author">Suzanne Collins</div>
+</div>
+</div>
+<!-- Team -->
+<p class="team-section-title">Equipo Editorial — Integrantes y Marcos Teóricos</p>
+<!-- Integrante 1: Regina -->
+<div class="member-card">
+<div class="member-card-header">
+<span class="member-name">Regina Carrillo Plata</span>
+<span class="member-role">Editora responsable · Ensayista principal</span>
+</div>
+<div class="member-card-body">
+<h4>Proyecto de investigación</h4>
+<p><strong>Pregunta de investigación:</strong> ¿De qué manera el espacio fantástico funciona como detonador de la transformación interna de los personajes en El mago de Oz y Alicia en el país de las maravillas?</p>
+<p><strong>Variables teóricas:</strong> Personajes (Texto 1: El mago de Oz) · Espacio (Texto 2: Alicia en el país de las maravillas)</p>
+<h4>Marco teórico</h4>
+<p>El trabajo de Carrillo Plata articula tres núcleos teóricos. Para el análisis de la <strong>transformación</strong>, recurre a Paul Ricoeur (1995) y su concepto de <em>identidad narrativa</em> —la idea de que el personaje se narra y reconstituye a lo largo del relato— y a Joseph Campbell (1949) con el arquetipo del <em>viaje del héroe</em>. Para el análisis del <strong>espacio literario</strong>, integra el concepto de <em>cronotopo</em> de Mijaíl Bajtín (1989) —la unión inseparable de espacio y tiempo como fuerza activa del relato— y la <em>poética del espacio</em> de Gaston Bachelard (1957), según la cual los espacios fantásticos generan experiencias de extrañamiento que abren la puerta a la transformación interior. Para el análisis de los <strong>personajes</strong>, utiliza las funciones narrativas de Vladimir Propp (1928) y la distinción entre personajes planos y redondos de E. M. Forster (1927).</p>
+<p class="theory-source">Fuentes: Ricoeur (1995); Campbell (1949/1959); Bajtín (1989); Bachelard (1957/2000); Propp (1928/1985); Forster (1927/1983).</p>
+</div>
+</div>
+<!-- Integrante 2: Natalia -->
+<div class="member-card">
+<div class="member-card-header">
+<span class="member-name">Natalia González Hefferan</span>
+<span class="member-role">Editora · Ensayista</span>
+</div>
+<div class="member-card-body">
+<h4>Proyecto de investigación</h4>
+<p><strong>Pregunta de investigación:</strong> ¿Cómo se transforma la perspectiva de los personajes en El mago de Oz y Alicia en el país de las maravillas?</p>
+<p><strong>Variable conceptual:</strong> Transformación · <strong>Variable teórica:</strong> Personajes (ambos textos) · <strong>Variable adicional:</strong> Perspectiva</p>
+<h4>Marco teórico</h4>
+<p>González Hefferan centra su marco teórico en el análisis del <strong>personaje</strong> como construcción narrativa. Sigue a E. M. Forster (1927) y su distinción entre personajes planos y redondos: los segundos son capaces de sorprender de manera convincente, propiedad que permite rastrear la transformación de la perspectiva. Incorpora además a Mieke Bal (<em>Narratology</em>, 1985), para quien los personajes son agentes que realizan acciones dentro de la estructura narrativa; a Seymour Chatman (<em>Story and Discourse</em>, 1978), quien destaca que los personajes son reconstruidos por el lector a partir de la evidencia textual; y a Roland Barthes (<em>S/Z</em>, 1970), que los define como efectos de sentido dentro del texto.</p>
+<p>Para la <strong>transformación</strong>, emplea el modelo de Tzvetan Todorov (1971) —equilibrio, ruptura y nuevo equilibrio— y el <em>viaje del héroe</em> de Joseph Campbell (1949), así como el concepto de identidad como producción nunca completa de Stuart Hall (1990). La perspectiva de Northrop Frye (<em>Anatomy of Criticism</em>, 1957) sobre los ciclos narrativos universales completa el marco.</p>
+<p class="theory-source">Fuentes: Forster (1927); Bal (1985); Chatman (1978); Barthes (1970); Todorov (1971); Campbell (1949); Hall (1990); Frye (1957).</p>
+</div>
+</div>
+<!-- Integrante 3 -->
+<div class="member-card">
+<div class="member-card-header">
+<span class="member-name">Fernanda Valdez Romero</span>
+<span class="member-role">Editora · Ensayista</span>
+</div>
+<div class="member-card-body">
+<h4>Proyecto de investigación</h4>
+<p><strong>Pregunta de investigación:</strong> Compara y contrasta cómo ocurre la transformación en el espacio y en los personajes en El mago de Oz y en Alicia en el país de las maravillas.</p>
+<p><strong>Variable teórica T1:</strong> Personajes (El mago de Oz) · <strong>Variable teórica T2:</strong> Espacio (Alicia en el país de las maravillas)</p>
+<h4>Marco teórico</h4>
+<p>El marco de este proyecto articula perspectivas de Joseph Campbell (2004) para el análisis del <em>viaje del héroe</em> como estructura transformadora; de Mieke Bal (2009) para entender el espacio como elemento activo que influye en el comportamiento y desarrollo de los personajes; de Tzvetan Todorov (1975) para el análisis de lo fantástico como ruptura de la frontera entre lo real y lo irreal; y de Bruno Bettelheim (1976) para la interpretación simbólica de los cuentos de fantasía como representaciones de conflictos internos.</p>
+<p>Se integran también Vladimir Propp (1968) para las funciones narrativas de los personajes secundarios, Gilles Deleuze (1990) para la lógica del absurdo y la identidad no fija, y Marie-Laure Ryan (2014) para la relación entre mundo narrativo y experiencia del personaje.</p>
+<p class="theory-source">Fuentes: Campbell (2004); Bal (2009); Todorov (1975); Bettelheim (1976); Propp (1968); Deleuze (1990); Ryan (2014).</p>
+</div>
+</div>
+<!-- Integrante 4 -->
+<div class="member-card">
+<div class="member-card-header">
+<span class="member-name">Miranda Osorio Martínez</span>
+<span class="member-role">Editora · Ensayista</span>
+</div>
+<div class="member-card-body">
+<h4>Proyecto de investigación</h4>
+<p><strong>Pregunta de investigación:</strong> Compara y contrasta la relación entre la transformación de los personajes y el espacio en Alicia en el país de las maravillas y Los juegos del hambre.</p>
+<p><strong>Variable teórica T1:</strong> Personajes (Alicia) · <strong>Variable teórica T2:</strong> Espacio (Los juegos del hambre)</p>
+<h4>Marco teórico</h4>
+<p>El proyecto emplea una perspectiva <strong>geocrítica</strong> siguiendo a Bertrand Westphal (2011) y Robert T. Tally Jr. (2013), quienes analizan el espacio literario como cartografía simbólica que genera significado dentro del texto. Para la comprensión del personaje como construcción retórica, recurre a James Phelan (2005) y a David Herman (2009), quien define los personajes como modelos mentales construidos por el lector mediante procesos cognitivos.</p>
+<p>La <strong>transformación</strong> se examina desde Linda Hutcheon (2006) —la reinterpretación de una obra en un nuevo contexto—, Julie Sanders (2006) —la adaptación como reconfiguración ideológica— y Gérard Genette (1997) —la transformación como relación hipertextual dentro de la transtextualidad.</p>
+<p class="theory-source">Fuentes: Westphal (2011); Tally (2013); Phelan (2005); Herman (2009); Hutcheon (2006); Sanders (2006); Genette (1997).</p>
+</div>
+</div>
+<!-- Integrante 5 -->
+<div class="member-card">
+<div class="member-card-header">
+<span class="member-name">Isabella Zermeño Uribe</span>
+<span class="member-role">Editora · Ensayista</span>
+</div>
+<div class="member-card-body">
+<h4>Proyecto de investigación</h4>
+<p><strong>Pregunta de investigación:</strong> ¿Cómo la transformación afecta el tiempo en Alicia en el país de las maravillas y El mago de Oz?</p>
+<p><strong>Variable teórica T1:</strong> Tiempo · Espacio (Alicia) · <strong>Variable teórica T2:</strong> Personajes · Tiempo (El mago de Oz)</p>
+<h4>Marco teórico</h4>
+<p>Este proyecto introduce la variable del <strong>tiempo narrativo</strong> como eje principal. Sigue a Gérard Genette (1980) en su análisis del tiempo como elemento estructural y subjetivo que puede ser manipulado dentro del discurso narrativo, y a Mieke Bal (2009) para la relación entre organización del discurso y percepción temporal. El ensayo sostiene que mientras en Alicia el tiempo es fragmentado y psicológico —generando una transformación introspectiva—, en Oz el tiempo es lineal y organizador —facilitando una evolución progresiva y comprensible.</p>
+<p>El análisis de los recursos dramáticos —diálogo, monólogo, acotaciones— como reguladores del ritmo temporal constituye una aportación metodológica específica de este trabajo dentro del conjunto del dossier.</p>
+<p class="theory-source">Fuentes: Genette (1980); Bal (2009).</p>
+</div>
+</div>
+<!-- Integrante 6 -->
+<div class="member-card">
+<div class="member-card-header">
+<span class="member-name">Chantal Talavera Esparza</span>
+<span class="member-role">Editora · Ensayista</span>
+</div>
+<div class="member-card-body">
+<h4>Proyecto de investigación</h4>
+<p><strong>Pregunta de investigación:</strong> Compara y contrasta cómo la transformación construye a los personajes y a su espacio en Alicia en el país de las maravillas y Los juegos del hambre.</p>
+<p><strong>Variable teórica T1:</strong> Personajes (Alicia) · <strong>Variable teórica T2:</strong> Espacio (Los juegos del hambre)</p>
+<h4>Marco teórico</h4>
+<p>El proyecto integra E. M. Forster (1927) para la clasificación de personajes planos y redondos y su vinculación con la dinámica transformadora; Roland Barthes (1975) para las funciones narrativas del personaje; y Mijaíl Bajtín (1981) para el concepto de <em>cronotopo</em> y la relación entre tiempo, espacio y transformación. Gérard Genette (1980) contribuye al análisis de la perspectiva narrativa y su influencia en la percepción del espacio.</p>
+<p>Desde una perspectiva simbólica, se incorpora a Northrop Frye (1957) para los patrones arquetípicos de cambio que los textos literarios reproducen, y a Carl Gustav Jung (1968) para la interpretación de los espacios simbólicos como representaciones del inconsciente y del crecimiento psicológico del personaje.</p>
+<p class="theory-source">Fuentes: Forster (1927); Barthes (1975); Bajtín (1981); Genette (1980); Frye (1957); Jung (1968).</p>
+</div>
+</div>
+<!-- Policies -->
+<p class="team-section-title">Política Editorial</p>
+<div style="background:var(--color-surface); border:1px solid var(--color-border); padding:20px 24px;">
+<p style="font-size:14px; color:var(--color-secondary); line-height:1.8; margin-bottom:12px;"><strong>Acceso abierto.</strong> Todos los contenidos de <em>Transformación Literaria</em> se distribuyen bajo licencia de acceso abierto y son de consulta gratuita para cualquier lector.</p>
+<p style="font-size:14px; color:var(--color-secondary); line-height:1.8; margin-bottom:12px;"><strong>Proceso de revisión.</strong> Los ensayos publicados han sido sometidos a un proceso de revisión académica por parte del equipo docente y editorial de la revista.</p>
+<p style="font-size:14px; color:var(--color-secondary); line-height:1.8; margin-bottom:0;"><strong>Originalidad.</strong> La revista publica únicamente trabajos originales inéditos que contribuyan al diálogo académico sobre la transformación en la literatura y el cine de género fantástico y distópico.</p>
+</div>
+<!-- ===== PROTOCOLOS DE INVESTIGACIÓN ===== -->
+<p class="team-section-title" id="protocolos">Protocolos de Investigación</p>
+<div style="background:var(--color-surface); border:1px solid var(--color-border); padding:20px 24px; margin-bottom:20px;">
+<p style="font-size:14px; color:var(--color-secondary); line-height:1.8;">
+        Los protocolos de investigación constituyen el fundamento metodológico de cada ensayo publicado en esta revista. En ellos se definen el término de instrucción, las variables literaria, conceptual y teórica, la pregunta de investigación general y específica, los objetivos, la justificación académica, personal y CAS, así como los marcos teórico y conceptual que orientan el análisis comparativo. A continuación se presentan los protocolos elaborados por cada integrante del equipo editorial.
+      </p>
+</div>
+<!-- Protocolo 1 -->
+<div class="member-card">
+<div class="member-card-header">
+<span class="member-name">Protocolo · Regina Carrillo Plata</span>
+<span class="member-role">El mago de Oz · Alicia en el país de las maravillas</span>
+</div>
+<div class="member-card-body">
+<h4>Variables e instrucción</h4>
+<p><strong>Término de instrucción:</strong> Comparar y contrastar  ·  <strong>Concepto clave:</strong> Transformación</p>
+<p><strong>Texto 1:</strong> Lyman Frank Baum, <em>El mago de Oz</em> · V. Teórica: Personajes<br/>
+<strong>Texto 2:</strong> Tim Burton, <em>Alicia en el país de las maravillas</em> · V. Teórica: Espacio</p>
+<h4>Preguntas de investigación</h4>
+<p><strong>General:</strong> Interpreta cómo se transforman los personajes a través del espacio y el tiempo en las dos obras estudiadas.</p>
+<p><strong>Específica:</strong> ¿De qué manera el espacio fantástico funciona como detonador de la transformación interna de los personajes en El mago de Oz y Alicia en el país de las maravillas?</p>
+<p><strong>Particulares:</strong> ¿Qué similitudes y diferencias existen entre los procesos de transformación de Dorothy y Alicia como protagonistas? · ¿Cómo influye el tiempo narrativo en la transformación de los personajes dentro de cada obra?</p>
+<h4>Justificación</h4>
+<p><strong>Académica:</strong> El proyecto fortalece habilidades de análisis comparativo, interpretación literaria y argumentación estructurada. Comparar dos obras desde variables distintas —personajes y espacio— obliga a profundizar más allá de la trama y a aprender a organizar la información de manera rigurosa.</p>
+<p><strong>Personal:</strong> <em>El mago de Oz</em> es uno de los textos literarios favoritos de la autora. El proyecto permite transformar el aprendizaje en una revista, combinando lectura analítica con producción creativa.</p>
+<p><strong>CAS:</strong> Creatividad en el diseño de la revista; acción en el proceso de análisis e investigación de las obras; servicio en la intención de compartir el conocimiento construido con otras personas.</p>
+<h4>Marco teórico resumido</h4>
+<p>Ricoeur (1995): identidad narrativa · Campbell (1949): viaje del héroe · Bajtín (1989): cronotopo · Bachelard (1957): poética del espacio · Propp (1928): funciones narrativas · Forster (1927): personajes redondos.</p>
+</div>
+</div>
+<!-- Protocolo 2 -->
+<div class="member-card">
+<div class="member-card-header">
+<span class="member-name">Protocolo · Natalia González Hefferan</span>
+<span class="member-role">El mago de Oz · Alicia en el país de las maravillas</span>
+</div>
+<div class="member-card-body">
+<h4>Variables e instrucción</h4>
+<p><strong>Término de instrucción:</strong> Comparar y contrastar  ·  <strong>Concepto clave:</strong> Transformación · Perspectiva</p>
+<p><strong>Texto 1:</strong> Lyman Frank Baum, <em>El mago de Oz</em> · V. Teórica: Personajes · V. Conceptual: Transformación<br/>
+<strong>Texto 2:</strong> Tim Burton, <em>Alicia en el país de las maravillas</em> · V. Teórica: Personajes · V. Conceptual: Perspectiva</p>
+<h4>Preguntas de investigación</h4>
+<p><strong>General:</strong> Interpreta cómo se transforman los personajes a través del espacio y el tiempo en dos obras estudiadas.</p>
+<p><strong>Específica:</strong> Compara y contrasta cómo se transforma la perspectiva de los personajes en El mago de Oz y en Alicia en el país de las maravillas.</p>
+<h4>Justificación</h4>
+<p><strong>Académica:</strong> El proyecto desarrolla pensamiento estructurado y crítico, y mejora la capacidad de argumentar y organizar ideas en un ensayo comparativo. Las habilidades adquiridas se verán reflejadas en la calidad de los textos de la revista.</p>
+<p><strong>Personal:</strong> El proyecto desarrolla habilidades de creatividad y expresión propias de la producción de una revista —contenido y diseño— y lleva a reflexionar sobre la propia vida, conectando experiencias personales con los procesos de cambio analizados.</p>
+<p><strong>CAS:</strong> El análisis de la transformación y la perspectiva puede ayudar a otros estudiantes a entender las obras más profundamente, a nivel académico y personal, fomentando la reflexión sobre cómo las personas cambian según su contexto.</p>
+<h4>Marco teórico resumido</h4>
+<p>Forster (1927): personajes planos y redondos · Bal (1985): actores y agentes narrativos · Chatman (1978): reconstrucción del personaje por el lector · Barthes (1970): personaje como efecto de sentido · Todorov (1971): equilibrio, ruptura y nuevo equilibrio · Campbell (1949): viaje del héroe · Hall (1990): identidad como producción en proceso · Frye (1957): ciclos arquetípicos.</p>
+</div>
+</div>
+<!-- Protocolo 3 -->
+<div class="member-card">
+<div class="member-card-header">
+<span class="member-name">Protocolo · Fernanda Valdez Romero</span>
+<span class="member-role">El mago de Oz · Alicia en el país de las maravillas</span>
+</div>
+<div class="member-card-body">
+<h4>Variables e instrucción</h4>
+<p><strong>Término de instrucción:</strong> Comparar y contrastar  ·  <strong>Concepto clave:</strong> Transformación</p>
+<p><strong>Texto 1:</strong> Lyman Frank Baum, <em>El mago de Oz</em> · V. Teórica: Personajes<br/>
+<strong>Texto 2:</strong> Tim Burton, <em>Alicia en el país de las maravillas</em> · V. Teórica: Espacio</p>
+<h4>Preguntas de investigación</h4>
+<p><strong>General:</strong> Interpreta cómo se transforman los personajes a través del espacio y el tiempo en las dos obras estudiadas.</p>
+<p><strong>Específica:</strong> Compara y contrasta cómo ocurre la transformación en el espacio y en los personajes en El mago de Oz y en Alicia en el país de las maravillas.</p>
+<h4>Justificación</h4>
+<p><strong>Académica:</strong> El trabajo permite desarrollar habilidades de análisis comparativo, interpretación literaria y comprensión de cómo los personajes y el espacio contribuyen a la construcción de un mismo concepto, fortaleciendo la capacidad de argumentación.</p>
+<p><strong>Personal:</strong> Las obras elegidas destacan por sus mundos fantásticos y creativos fuera de lo común. Los viajes emocionales de los personajes reflejan procesos de crecimiento que también pueden verse en la vida real, convirtiendo la fantasía en metáfora de lo cotidiano.</p>
+<p><strong>CAS:</strong> El proyecto ofrece un análisis claro y accesible sobre cómo la literatura y el cine representan la transformación, ayudando a otros estudiantes a entender mejor las obras y motivándolos a reflexionar sobre su propio proceso de cambio.</p>
+<h4>Marco teórico resumido</h4>
+<p>Campbell (2004): viaje del héroe · Bal (2009): espacio como elemento activo · Todorov (1975): lo fantástico como ruptura · Bettelheim (1976): simbolismo en los cuentos de hadas · Propp (1968): funciones narrativas · Deleuze (1990): lógica del absurdo · Ryan (2014): mundos narrativos · Zipes (2006): valores culturales en la fantasía.</p>
+</div>
+</div>
+<!-- Protocolo 4 -->
+<div class="member-card">
+<div class="member-card-header">
+<span class="member-name">Protocolo · Miranda Osorio Martínez</span>
+<span class="member-role">Alicia en el país de las maravillas · Los juegos del hambre</span>
+</div>
+<div class="member-card-body">
+<h4>Variables e instrucción</h4>
+<p><strong>Término de instrucción:</strong> Comparar y contrastar  ·  <strong>Concepto clave:</strong> Transformación</p>
+<p><strong>Texto 1:</strong> Tim Burton, <em>Alicia en el país de las maravillas</em> · V. Teórica: Personajes<br/>
+<strong>Texto 2:</strong> Suzanne Collins, <em>Los juegos del hambre</em> · V. Teórica: Espacio</p>
+<h4>Preguntas de investigación</h4>
+<p><strong>General:</strong> Interpreta cómo se transforman los personajes a través del espacio y el tiempo en dos obras estudiadas.</p>
+<p><strong>Específica:</strong> Compara y contrasta la relación entre la transformación de los personajes y el espacio en las dos obras estudiadas.</p>
+<h4>Justificación</h4>
+<p><strong>Académica:</strong> La investigación ayuda a comprender cómo el espacio influye en la transformación de los personajes, no solo en las dos obras estudiadas sino también en proyectos futuros, y amplía el conocimiento de los recursos literarios como la narrativa y el espacio.</p>
+<p><strong>Personal:</strong> Alicia transmite el aprendizaje de alguien que pasa de ser percibida como tímida a enfrentar sus miedos con autonomía. Katniss, por su parte, vive un cambio muy fuerte en un entorno violento y extremo. Comparar ambas historias permite ver cómo el lugar influye de maneras muy distintas en los personajes.</p>
+<p><strong>CAS:</strong> El análisis puede impulsar la creatividad de otras personas y ayudarles a entender el por qué de los desarrollos de personaje en las obras, fomentando el pensamiento crítico y la generación de interpretaciones propias.</p>
+<h4>Marco teórico resumido</h4>
+<p>Phelan (2005): personajes como construcciones retóricas · Herman (2009): personajes como modelos mentales · Margolin (2007): entidades ficticias con rasgos definidos · Westphal (2011): geocrítica · Tally (2013): cartografía simbólica · Ryan (2014): espacio narrativo inmersivo · Hutcheon (2006): transformación como reinterpretación · Sanders (2006): adaptación y apropiación · Genette (1997): transtextualidad.</p>
+</div>
+</div>
+<!-- Protocolo 5 -->
+<div class="member-card">
+<div class="member-card-header">
+<span class="member-name">Protocolo · Isabella Zermeño Uribe</span>
+<span class="member-role">Alicia en el país de las maravillas · El mago de Oz</span>
+</div>
+<div class="member-card-body">
+<h4>Variables e instrucción</h4>
+<p><strong>Término de instrucción:</strong> Comparar y contrastar  ·  <strong>Concepto clave:</strong> Transformación</p>
+<p><strong>Texto 1:</strong> Tim Burton, <em>Alicia en el país de las maravillas</em> · V. Teórica: Tiempo · Espacio<br/>
+<strong>Texto 2:</strong> L. Frank Baum, <em>El mago de Oz</em> · V. Teórica: Personajes · Tiempo</p>
+<h4>Preguntas de investigación</h4>
+<p><strong>General:</strong> Interpreta cómo se transforman los personajes a través del espacio y el tiempo en dos obras estudiadas.</p>
+<p><strong>Específica:</strong> ¿Cómo la transformación afecta el tiempo en las dos obras estudiadas?</p>
+<h4>Justificación</h4>
+<p><strong>Académica:</strong> El proyecto ayuda a comparar dos formas distintas de contar una historia y a dar una interpretación propia de los cambios que afectan el tiempo dentro de cada obra, mejorando la capacidad de pensar a fondo y explicar ideas con claridad.</p>
+<p><strong>Personal:</strong> Ambas historias son de interés personal por la complejidad de los cambios que viven los personajes: físicos, emocionales y en su forma de pensar. Ver cómo esos cambios influyen en el tiempo narrativo resulta especialmente revelador.</p>
+<p><strong>CAS:</strong> El proyecto puede ayudar a otras personas a entender mejor las obras y a ver detalles que tal vez no habían notado, como la relación entre los cambios de los personajes y el tiempo, invitándolos a ver las historias de fantasía también como procesos de cambio vinculables a la vida real.</p>
+<h4>Marco teórico resumido</h4>
+<p>Genette (1980): tiempo narrativo como elemento estructural y subjetivo · Bal (2009): organización del discurso y percepción temporal. La variable del tiempo se analiza a través del diálogo, el monólogo, las acotaciones y los recursos estilísticos de cada obra.</p>
+</div>
+</div>
+<!-- Protocolo 6 -->
+<div class="member-card">
+<div class="member-card-header">
+<span class="member-name">Protocolo · Chantal Talavera Esparza</span>
+<span class="member-role">Alicia en el país de las maravillas · Los juegos del hambre</span>
+</div>
+<div class="member-card-body">
+<h4>Variables e instrucción</h4>
+<p><strong>Término de instrucción:</strong> Comparar y contrastar  ·  <strong>Concepto clave:</strong> Transformación</p>
+<p><strong>Texto 1:</strong> Tim Burton, <em>Alicia en el país de las maravillas</em> · V. Teórica: Personajes<br/>
+<strong>Texto 2:</strong> Suzanne Collins, <em>Los juegos del hambre</em> · V. Teórica: Espacio</p>
+<h4>Preguntas de investigación</h4>
+<p><strong>General:</strong> Interpretar cómo la transformación construye a los personajes a través del espacio y el tiempo en dos obras estudiadas.</p>
+<p><strong>Específica:</strong> ¿Cómo la transformación construye a los personajes y el espacio en las dos obras estudiadas?</p>
+<h4>Justificación</h4>
+<p><strong>Académica:</strong> La investigación permite entender cómo el espacio influye en las personas y relacionarlo con la vida real; también ayuda a identificar cómo los cambios de espacio afectan a los personajes y puede hacer que otros reflexionen sobre sus propios cambios.</p>
+<p><strong>Personal:</strong> El proyecto busca entender cómo cambian los personajes y los espacios dentro de una historia. Elegir Alicia y Los juegos del hambre resulta interesante porque, aunque son muy diferentes, en las dos se ve cómo los personajes cambian según su entorno.</p>
+<p><strong>CAS:</strong> El análisis puede ayudar a que otras personas reflexionen sobre sus propios cambios y entiendan mejor a los demás, generando reflexión en quien lo recibe y demostrando que el análisis sí produce impacto.</p>
+<h4>Marco teórico resumido</h4>
+<p>Forster (1927/1983): personajes planos y redondos · Bajtín (1989): cronotopo y relación tiempo-espacio · Chatman (1990): historia y discurso · Genette (1989): perspectiva narrativa · Campbell (1959): viaje del héroe · Frye (1977): anatomía de la crítica · Greimas (1976): semántica estructural.</p>
+</div>
+</div>
+<!-- Protocolo 7 -->
+<div class="member-card">
+<div class="member-card-header">
+<span class="member-name">Protocolo · Montserrat Amozorrutia Castañeda</span>
+<span class="member-role">Alicia en el país de las maravillas · Los juegos del hambre</span>
+</div>
+<div class="member-card-body">
+<h4>Variables e instrucción</h4>
+<p><strong>Término de instrucción:</strong> Comparar y contrastar  ·  <strong>Concepto clave:</strong> Transformación</p>
+<p><strong>Texto 1:</strong> Tim Burton, <em>Alicia en el país de las maravillas</em> · V. Teórica: Personajes<br/>
+<strong>Texto 2:</strong> Suzanne Collins, <em>Los juegos del hambre</em> · V. Teórica: Espacio</p>
+<h4>Preguntas de investigación</h4>
+<p><strong>General:</strong> Interpretar cómo se transforman los personajes a través del espacio y el tiempo en dos obras estudiadas.</p>
+<p><strong>Específica:</strong> Compara y contrasta cómo la transformación de las dos obras construye a los personajes y a su espacio.</p>
+<h4>Justificación</h4>
+<p><strong>Académica:</strong> La investigación permite desarrollar habilidades de lectura, interpretación y pensamiento comparativo, así como comprender cómo se construyen los personajes y los ambientes en una historia, fortaleciendo la escritura y la lectura académica.</p>
+<p><strong>Personal:</strong> Ambas historias son de interés personal. Los procesos que viven los personajes —cambios de entorno, retos, adaptación— se pueden relacionar con la vida real. El análisis de la identidad y la adaptación a través de personajes permite reflexionar sobre experiencias propias.</p>
+<p><strong>CAS:</strong> El proyecto busca que otras personas reflexionen sobre sus propios cambios y experiencias. A través de actividades escolares, se busca fomentar el pensamiento crítico y la empatía, con la convicción de que la literatura puede ayudar a entender mejor diferentes situaciones de la vida.</p>
+<h4>Marco teórico resumido</h4>
+<p>Bal (2009): espacio simbólico y funcional · Genette (1980): elementos narrativos estructurados · Chatman (1978): personajes como existentes narrativos · Forster (1927): personajes planos y redondos · Todorov (1977): transformación de equilibrio a equilibrio · Jung (1968): arquetipos y autoconocimiento.</p>
+</div>
+</div>
+<!-- Protocolo 8 -->
+<div class="member-card">
+<div class="member-card-header">
+<span class="member-name">Protocolo · Natalia Virginia Malfavon Angulo</span>
+<span class="member-role">Alicia en el país de las maravillas · Los juegos del hambre</span>
+</div>
+<div class="member-card-body">
+<h4>Variables e instrucción</h4>
+<p><strong>Término de instrucción:</strong> Comparar y contrastar  ·  <strong>Concepto clave:</strong> Transformación</p>
+<p><strong>Texto 1:</strong> Tim Burton, <em>Alicia en el país de las maravillas</em> · V. Teórica: Personajes<br/>
+<strong>Texto 2:</strong> Suzanne Collins, <em>Los juegos del hambre</em> · V. Teórica: Espacio</p>
+<h4>Preguntas de investigación</h4>
+<p><strong>General:</strong> Interpretar cómo se transforma los personajes a través del espacio y el tiempo en dos obras estudiadas.</p>
+<p><strong>Específica:</strong> Compara y contrasta cómo la transformación de las dos obras construye a los personajes y a su espacio.</p>
+<h4>Justificación</h4>
+<p><strong>Académica:</strong> El proyecto permite entender cómo el espacio y el tiempo influyen en la transformación de los personajes dentro de una obra literaria y desarrollar habilidades de lectura, interpretación y pensamiento comparativo.</p>
+<p><strong>Personal:</strong> La transformación es algo con lo que todos podemos identificarnos, ya que constantemente estamos cambiando dependiendo de las situaciones que vivimos. Analizar esto a través de personajes lleva a reflexionar sobre la propia forma de tomar decisiones y crecer.</p>
+<p><strong>CAS:</strong> El proyecto se relaciona con creatividad en la interpretación y análisis de las obras; con investigación al comparar información y llegar a conclusiones; y con servicio porque el análisis puede ayudar a otros a entender cómo las obras reflejan cosas reales como el cambio y la adaptación.</p>
+<h4>Marco teórico resumido</h4>
+<p>Eagleton (2008): análisis literario como práctica crítica · Forster (1927): personajes planos y redondos · Barthes (1975): funciones narrativas del personaje · Bajtín (1981): cronotopo y espacio simbólico · Genette (1980): perspectiva narrativa · Frye (1957): patrones arquetípicos · Todorov (1971): equilibrio narrativo y transformación.</p>
+</div>
+</div><div class="member-card">
+<div class="member-card-header">
+<span class="member-name">Protocolo · Natalia Berthier</span>
+<span class="member-role">Alicia en el país de las maravillas · Los juegos del hambre</span>
+</div>
+<div class="member-card-body">
+<h4>Variables e instrucción</h4>
+<p><strong>Término de instrucción:</strong> Compara y contrasta la relación entre la transformación de los personajes y el espacio en dos obras estudiadas.</p>
+<p><strong>Texto 1:</strong> Tim Burton, <em>Alicia en el país de las maravillas</em> · V. Conceptual: Transformación · V. Teórica: Personajes<br/>
+<strong>Texto 2:</strong> Suzanne Collins, <em>Los juegos del hambre</em> · V. Conceptual: Transformación · V. Teórica: Espacio</p>
+<h4>Preguntas y objetivo</h4>
+<p><strong>Pregunta general:</strong> Interpreta cómo se transforman los personajes a través del espacio y el tiempo en dos obras estudiadas.</p>
+<p><strong>Objetivo específico:</strong> Comparar y contrastar cómo se transforma la relación entre los personajes y el espacio en dos obras estudiadas.</p>
+<h4>Justificación</h4>
+<p>En este proyecto me gustaría aprender a analizar mejor cómo los personajes cambian dependiendo del espacio en el que están. Quiero entender cómo se relaciona su transformación con el entorno, comparando <em>Alicia en el país de las maravillas</em> de Tim Burton y <em>Los juegos del hambre</em> de Suzanne Collins. También quiero mejorar en comparar y contrastar ideas de forma clara.</p>
+<p>Elegí este tema porque me gustan las historias donde los personajes cambian mucho a lo largo del tiempo. Siento que el espacio influye muchísimo en esas transformaciones, aunque a veces no lo notamos tanto. Me sorprende cómo un mundo de fantasía o uno más realista puede afectar las decisiones de los personajes. También me interesa ver cómo reaccionan dependiendo del lugar en el que están.</p>
+<p>El propósito de este proyecto también se relaciona con CAS porque no solo es un trabajo académico. Puede ayudar a otras personas a reflexionar sobre cómo el entorno influye en quiénes somos. A través de este análisis, otros pueden entender mejor las historias que leen o ven y relacionarlo con su propia vida y experiencias.</p>
+<h4>Marco teórico resumido</h4>
+<p><strong>Transformación:</strong> Se entiende como los cambios emocionales, psicológicos o sociales que experimentan los personajes. Todorov permite observar la evolución desde equilibrio, ruptura y nuevo equilibrio; Campbell relaciona el cambio con el viaje del héroe; y Hall plantea que la identidad se construye mediante experiencias y contextos.</p>
+<p><strong>Espacio:</strong> El espacio literario es físico, social y simbólico. Bal explica que influye en las acciones y emociones de los personajes; Barthes permite leerlo como un elemento simbólico que genera significado más allá de su función literal.</p>
+<p><strong>Personajes:</strong> Forster distingue entre personajes planos y redondos; Bal los entiende como agentes que realizan acciones; y Chatman plantea que el lector reconstruye al personaje a partir de la información del texto.</p>
+<h4>Referencias APA</h4>
+<p>Significados.com. (s.f.). <em>Personajes</em>. Recuperado el 13 de mayo de 2026. · Enciclopedia de Lengua y Literatura. (s.f.). <em>Personajes literarios</em>. Recuperado el 13 de mayo de 2026. · Bal, M. (1985). <em>Narratology: Introduction to the Theory of Narrative</em>. University of Toronto Press. · Barthes, R. (1970). <em>S/Z</em>. Éditions du Seuil. · Campbell, J. (1949). <em>The Hero with a Thousand Faces</em>. Princeton University Press. · Chatman, S. (1978). <em>Story and Discourse</em>. Cornell University Press. · Forster, E. M. (1927). <em>Aspects of the Novel</em>. Edward Arnold. · Hall, S. (1990). <em>Cultural Identity and Diaspora</em>. Lawrence &amp; Wishart. · Todorov, T. (1971). <em>The Poetics of Prose</em>. Cornell University Press.</p>
+</div>
+</div>
+</div><!-- /section-acerca -->
+<!-- ===== DIRECTORIO ===== -->
+<div class="section" id="section-directorio">
+<div class="page-header">
+<h2>Directorio</h2>
+<p class="breadcrumb"><a data-nav="inicio" href="#inicio" onclick="navigate('inicio')">Inicio</a> › Directorio</p>
+</div>
+<div style="background:var(--color-surface); border:1px solid var(--color-border); border-left:4px solid var(--color-accent); padding:20px 24px; margin-bottom:28px; font-size:14.5px; color:var(--color-secondary); line-height:1.8;">
+      El directorio registra la composición del equipo editorial de <em>Transformación Literaria</em>. Todas las integrantes participan como editoras, ensayistas y colaboradoras del proyecto de investigación colectivo desarrollado en el marco de la asignatura Lengua A: Lengua y Literatura del Bachillerato Internacional.
+    </div>
+<!-- Comité editorial -->
+<p class="team-section-title">Equipo Editorial</p>
+<div style="background:var(--color-surface); border:1px solid var(--color-border); overflow:hidden; margin-bottom:24px;">
+<div style="background:var(--color-primary); padding:10px 20px;">
+<span style="font-family:var(--font-ui); font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.9);">Integrantes · Vol. 1, Núm. 1 · 2025</span>
+</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:0;">
+<div style="padding:20px 22px; border-right:1px solid var(--color-border-light); border-bottom:1px solid var(--color-border-light);">
+<p style="font-family:var(--font-serif); font-size:1.05rem; font-style:italic; color:var(--color-primary); margin-bottom:4px;">Regina Carrillo Plata</p>
+<p style="font-family:var(--font-ui); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--color-accent); margin-bottom:6px;">Editora Responsable</p>
+<p style="font-family:var(--font-ui); font-size:12.5px; color:var(--color-muted);">El mago de Oz · Alicia en el país de las maravillas</p>
+<p style="font-family:var(--font-ui); font-size:11.5px; color:var(--color-secondary); margin-top:6px;">V. Teórica: Personajes · Espacio</p>
+</div>
+<div style="padding:20px 22px; border-right:1px solid var(--color-border-light); border-bottom:1px solid var(--color-border-light);">
+<p style="font-family:var(--font-serif); font-size:1.05rem; font-style:italic; color:var(--color-primary); margin-bottom:4px;">Fernanda Valdez Romero</p>
+<p style="font-family:var(--font-ui); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--color-accent); margin-bottom:6px;">Editora · Ensayista</p>
+<p style="font-family:var(--font-ui); font-size:12.5px; color:var(--color-muted);">El mago de Oz · Alicia en el país de las maravillas</p>
+<p style="font-family:var(--font-ui); font-size:11.5px; color:var(--color-secondary); margin-top:6px;">V. Teórica: Personajes · Espacio</p>
+</div>
+<div style="padding:20px 22px; border-right:1px solid var(--color-border-light); border-bottom:1px solid var(--color-border-light);">
+<p style="font-family:var(--font-serif); font-size:1.05rem; font-style:italic; color:var(--color-primary); margin-bottom:4px;">Miranda Osorio Martínez</p>
+<p style="font-family:var(--font-ui); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--color-accent); margin-bottom:6px;">Editora · Ensayista</p>
+<p style="font-family:var(--font-ui); font-size:12.5px; color:var(--color-muted);">Alicia en el país de las maravillas · Los juegos del hambre</p>
+<p style="font-family:var(--font-ui); font-size:11.5px; color:var(--color-secondary); margin-top:6px;">V. Teórica: Personajes · Espacio</p>
+</div>
+<div style="padding:20px 22px; border-right:1px solid var(--color-border-light); border-bottom:1px solid var(--color-border-light);">
+<p style="font-family:var(--font-serif); font-size:1.05rem; font-style:italic; color:var(--color-primary); margin-bottom:4px;">Natalia González Hefferan</p>
+<p style="font-family:var(--font-ui); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--color-accent); margin-bottom:6px;">Editora · Ensayista</p>
+<p style="font-family:var(--font-ui); font-size:12.5px; color:var(--color-muted);">El mago de Oz · Alicia en el país de las maravillas</p>
+<p style="font-family:var(--font-ui); font-size:11.5px; color:var(--color-secondary); margin-top:6px;">V. Teórica: Personajes · Perspectiva</p>
+</div>
+<div style="padding:20px 22px; border-right:1px solid var(--color-border-light); border-bottom:1px solid var(--color-border-light);">
+<p style="font-family:var(--font-serif); font-size:1.05rem; font-style:italic; color:var(--color-primary); margin-bottom:4px;">Isabella Zermeño Uribe</p>
+<p style="font-family:var(--font-ui); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--color-accent); margin-bottom:6px;">Editora · Ensayista</p>
+<p style="font-family:var(--font-ui); font-size:12.5px; color:var(--color-muted);">Alicia en el país de las maravillas · El mago de Oz</p>
+<p style="font-family:var(--font-ui); font-size:11.5px; color:var(--color-secondary); margin-top:6px;">V. Teórica: Tiempo · Espacio · Personajes</p>
+</div>
+<div style="padding:20px 22px; border-right:1px solid var(--color-border-light); border-bottom:1px solid var(--color-border-light);">
+<p style="font-family:var(--font-serif); font-size:1.05rem; font-style:italic; color:var(--color-primary); margin-bottom:4px;">Chantal Talavera Esparza</p>
+<p style="font-family:var(--font-ui); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--color-accent); margin-bottom:6px;">Editora · Ensayista</p>
+<p style="font-family:var(--font-ui); font-size:12.5px; color:var(--color-muted);">Alicia en el país de las maravillas · Los juegos del hambre</p>
+<p style="font-family:var(--font-ui); font-size:11.5px; color:var(--color-secondary); margin-top:6px;">V. Teórica: Personajes · Espacio</p>
+</div>
+<div style="padding:20px 22px; border-right:1px solid var(--color-border-light); border-bottom:1px solid var(--color-border-light);">
+<p style="font-family:var(--font-serif); font-size:1.05rem; font-style:italic; color:var(--color-primary); margin-bottom:4px;">Montserrat Amozorrutia Castañeda</p>
+<p style="font-family:var(--font-ui); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--color-accent); margin-bottom:6px;">Editora · Ensayista</p>
+<p style="font-family:var(--font-ui); font-size:12.5px; color:var(--color-muted);">Alicia en el país de las maravillas · Los juegos del hambre</p>
+<p style="font-family:var(--font-ui); font-size:11.5px; color:var(--color-secondary); margin-top:6px;">V. Teórica: Personajes · Espacio</p>
+</div>
+<div style="padding:20px 22px; border-bottom:1px solid var(--color-border-light);">
+<p style="font-family:var(--font-serif); font-size:1.05rem; font-style:italic; color:var(--color-primary); margin-bottom:4px;">Natalia Virginia Malfavon Angulo</p>
+<p style="font-family:var(--font-ui); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--color-accent); margin-bottom:6px;">Editora · Ensayista</p>
+<p style="font-family:var(--font-ui); font-size:12.5px; color:var(--color-muted);">Alicia en el país de las maravillas · Los juegos del hambre</p>
+<p style="font-family:var(--font-ui); font-size:11.5px; color:var(--color-secondary); margin-top:6px;">V. Teórica: Personajes · Espacio</p>
+</div><div style="padding:20px 22px; border-right:1px solid var(--color-border-light); border-bottom:1px solid var(--color-border-light);"><p style="font-family:var(--font-serif); font-size:1.05rem; font-style:italic; color:var(--color-primary); margin-bottom:4px;">Natalia Berthier</p><p style="font-family:var(--font-ui); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--color-accent); margin-bottom:6px;">Editora · Ensayista</p><p style="font-family:var(--font-ui); font-size:12.5px; color:var(--color-muted);">Alicia en el país de las maravillas · Los juegos del hambre</p><p style="font-family:var(--font-ui); font-size:11.5px; color:var(--color-secondary); margin-top:6px;">V. Teórica: Personajes · Espacio</p></div>
+</div>
+</div>
+<!-- Obras por integrante -->
+<p class="team-section-title">Corpus por Integrante</p>
+<div style="background:var(--color-surface); border:1px solid var(--color-border); overflow:hidden; margin-bottom:24px;">
+<table style="width:100%; border-collapse:collapse; font-family:var(--font-ui); font-size:13px;">
+<thead>
+<tr style="background:var(--color-highlight); border-bottom:2px solid var(--color-accent);">
+<th style="text-align:left; padding:10px 16px; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--color-muted); font-weight:600;">Integrante</th>
+<th style="text-align:left; padding:10px 16px; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--color-muted); font-weight:600;">Texto 1</th>
+<th style="text-align:left; padding:10px 16px; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--color-muted); font-weight:600;">Texto 2</th>
+<th style="text-align:left; padding:10px 16px; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--color-muted); font-weight:600;">Variable teórica</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--color-border-light);">
+<td style="padding:10px 16px; font-style:italic; color:var(--color-primary);">Regina Carrillo Plata</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">El mago de Oz</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Alicia en el p. de las m.</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Personajes · Espacio</td>
+</tr>
+<tr style="border-bottom:1px solid var(--color-border-light); background:var(--color-highlight);">
+<td style="padding:10px 16px; font-style:italic; color:var(--color-primary);">Fernanda Valdez Romero</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">El mago de Oz</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Alicia en el p. de las m.</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Personajes · Espacio</td>
+</tr>
+<tr style="border-bottom:1px solid var(--color-border-light);">
+<td style="padding:10px 16px; font-style:italic; color:var(--color-primary);">Miranda Osorio Martínez</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Alicia en el p. de las m.</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Los juegos del hambre</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Personajes · Espacio</td>
+</tr>
+<tr style="border-bottom:1px solid var(--color-border-light); background:var(--color-highlight);">
+<td style="padding:10px 16px; font-style:italic; color:var(--color-primary);">Natalia González Hefferan</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">El mago de Oz</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Alicia en el p. de las m.</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Personajes · Perspectiva</td>
+</tr>
+<tr style="border-bottom:1px solid var(--color-border-light);">
+<td style="padding:10px 16px; font-style:italic; color:var(--color-primary);">Isabella Zermeño Uribe</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Alicia en el p. de las m.</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">El mago de Oz</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Tiempo · Espacio · Personajes</td>
+</tr>
+<tr style="border-bottom:1px solid var(--color-border-light); background:var(--color-highlight);">
+<td style="padding:10px 16px; font-style:italic; color:var(--color-primary);">Chantal Talavera Esparza</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Alicia en el p. de las m.</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Los juegos del hambre</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Personajes · Espacio</td>
+</tr>
+<tr style="border-bottom:1px solid var(--color-border-light);">
+<td style="padding:10px 16px; font-style:italic; color:var(--color-primary);">Montserrat Amozorrutia Castañeda</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Alicia en el p. de las m.</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Los juegos del hambre</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Personajes · Espacio</td>
+</tr>
+<tr>
+<td style="padding:10px 16px; font-style:italic; color:var(--color-primary);">Natalia Virginia Malfavon Angulo</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Alicia en el p. de las m.</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Los juegos del hambre</td>
+<td style="padding:10px 16px; color:var(--color-secondary);">Personajes · Espacio</td>
+</tr>
+<tr style="border-bottom:1px solid var(--color-border-light); background:var(--color-highlight);"><td style="padding:10px 16px; font-style:italic; color:var(--color-primary);">Natalia Berthier</td><td style="padding:10px 16px; color:var(--color-secondary);">Alicia en el p. de las m.</td><td style="padding:10px 16px; color:var(--color-secondary);">Los juegos del hambre</td><td style="padding:10px 16px; color:var(--color-secondary);">Personajes · Espacio</td></tr></tbody>
+</table>
+</div>
+<!-- Info académica -->
+<p class="team-section-title">Información Académica</p>
+<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; margin-bottom:8px;">
+<div class="sidebar-block">
+<div class="sidebar-block-header">Asignatura</div>
+<div class="sidebar-block-body">
+<p>Lengua A: Lengua y Literatura<br/>Bachillerato Internacional · Prueba 2</p>
+</div>
+</div>
+<div class="sidebar-block">
+<div class="sidebar-block-header">Tipo de texto</div>
+<div class="sidebar-block-body">
+<p>Ensayo comparativo<br/>Término: Comparar y contrastar</p>
+</div>
+</div>
+<div class="sidebar-block">
+<div class="sidebar-block-header">Concepto clave</div>
+<div class="sidebar-block-body">
+<p>Transformación<br/>Variables: Personaje · Espacio · Tiempo</p>
+</div>
+</div>
+<div class="sidebar-block">
+<div class="sidebar-block-header">Número de integrantes</div>
+<div class="sidebar-block-body">
+<p>9 integrantesVol. 1, Núm. 1 · 2025</p>
+</div>
+</div>
+</div>
+</div><!-- /section-directorio -->
+</main><!-- /main-content -->
+<!-- =================== FOOTER =================== -->
+<footer class="site-footer" role="contentinfo">
+<div class="footer-inner">
+<div class="footer-col">
+<h4>Transformación Literaria</h4>
+<p><em>Revista de Análisis Comparativo</em><br/>Lengua A: Lengua y Literatura<br/>Bachillerato Internacional<br/>Vol. 1, Núm. 1 · 2025</p>
+</div>
+<div class="footer-col">
+<h4>Navegación</h4>
+<ul>
+<li><a data-nav="inicio" href="#inicio" onclick="navigate('inicio')">Inicio</a></li>
+<li><a data-nav="actual" href="#actual" onclick="navigate('actual')">Número Actual</a></li>
+<li><a data-nav="articulos" href="#articulos" onclick="navigate('articulos')">Artículos</a></li>
+<li><a data-nav="resenas" href="#resenas" onclick="navigate('resenas')">Reseñas</a></li>
+<li><a data-nav="directorio" href="#directorio" onclick="navigate('directorio')">Directorio</a></li>
+<li><a data-nav="acerca" href="#acerca" onclick="navigate('acerca')">Acerca de</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Obras del Corpus</h4>
+<ul>
+<li>El mago de Oz — L. F. Baum (1900)</li>
+<li>Alice in Wonderland — T. Burton (2010)</li>
+<li>Los juegos del hambre — S. Collins (2008)</li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2025 Transformación Literaria · Publicación estudiantil · Bachillerato Internacional · Todos los derechos reservados</p>
+<div class="footer-open-access">
+<span class="oa-icon">OA</span>
+<span>Acceso Abierto</span>
+</div>
+</div>
+</footer>
+<!-- =================== MODAL =================== -->
+<div aria-modal="true" class="modal-overlay" id="modal-overlay" onclick="closeModal(event)" role="dialog">
+<div class="modal" id="modal">
+<div class="modal-header">
+<h3 id="modal-title">Título del artículo</h3>
+<button aria-label="Cerrar" class="modal-close" onclick="closeModal()">✕</button>
+</div>
+<div class="modal-body">
+<p class="modal-author" id="modal-author">Autor</p>
+<p class="modal-abstract-label">Resumen</p>
+<p class="modal-abstract" id="modal-abstract">Resumen del artículo.</p>
+<p class="modal-keywords-label">Palabras clave</p>
+<div class="modal-keywords" id="modal-keywords"></div>
+<p class="modal-fulltext-label">Texto completo</p>
+<div class="modal-fulltext" id="modal-fulltext"></div>
+</div>
+</div>
+</div>
+<!-- =================== JAVASCRIPT =================== -->
+<script>
+  /* ---- SPA Navigation ---- */
+  const sections = ['inicio','actual','articulos','resenas','directorio','acerca'];
+
+  function navigate(id) {
+    sections.forEach(s => {
+      document.getElementById('section-' + s).classList.remove('active');
+      const navItem = document.getElementById('nav-' + s);
+      if (navItem) navItem.classList.remove('active');
+    });
+    document.getElementById('section-' + id).classList.add('active');
+    const navItem = document.getElementById('nav-' + id);
+    if (navItem) navItem.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Close mobile menu if open
+    document.getElementById('nav-links').classList.remove('mobile-open');
+  }
+
+  /* ---- Mobile menu ---- */
+  function toggleMenu() {
+    document.getElementById('nav-links').classList.toggle('mobile-open');
+  }
+
+  /* ---- Modal data ---- */
+  const articles = {
+    "present": {
+        "title": "Protocolo de investigación: Transformación en el espacio y los personajes",
+        "author": "Regina Carrillo Plata",
+        "abstract": "Protocolo de Investigación",
+        "keywords": [
+            "protocolo",
+            "transformación",
+            "espacio literario",
+            "personajes"
+        ]
+    },
+    "a1": {
+        "title": "El espacio como catalizador de la transformación: El mago de Oz y Alicia en el país de las maravillas",
+        "author": "Fernanda Valdez Romero",
+        "abstract": "La obra El Mago de Oz fue escrita por Lyman Frank Baum en el año de 1900, se trata de una novela de fantasía infantil que narra el viaje de Dorothy a un mundo mágico donde busca regresar a casa; en esta obra se aborda el concepto clave de transformación ya que la protagonista experimenta un cambio interno a través de su recorrido por distintos espacios estructurados. Por otro lado, Alicia en el País de las Maravillas, dirigida por Tim",
+        "keywords": [
+            "transformación",
+            "personajes",
+            "espacio",
+            "análisis comparativo"
+        ]
+    },
+    "a2": {
+        "title": "La transformación de la perspectiva de los personajes en El mago de Oz y Alicia en el país de las maravillas",
+        "author": "Natalia González Hefferan",
+        "abstract": "En este ensayo se analizará cómo se transforma la perspectiva de los personajes en El Mago de Oz de Lyman Frank Baum (1900) y Alicia en el país de las maravillas de Tim Burton (2010), ambas obras del género fantástico que responden al subgénero del viaje iniciático. Ambas narrativas sitúan a sus protagonistas en espacios ajenos que desestabilizan su percepción inicial de la realidad. A partir de la variable conceptual de la transformación y la variable teórica de los",
+        "keywords": [
+            "transformación",
+            "personajes",
+            "espacio",
+            "análisis comparativo"
+        ]
+    },
+    "a3": {
+        "title": "Tiempo y transformación: análisis comparativo de Alicia en el País de las Maravillas y El mago de Oz",
+        "author": "Natalia Virginia Malfavon Angulo",
+        "abstract": "La película Alicia en el País de las Maravillas, dirigida por Tim Burton en 2010, se inscribe en el género fantástico con un subgénero de fantasía oscura, y presenta a Alicia en un mundo donde las nociones de tiempo y espacio se fragmentan, generando una experiencia narrativa inestable que refleja su conflicto identitario. Por otro lado, El mago de Oz, escrita por L. Frank Baum en 1900, pertenece a la fantasía infantil y narra el viaje estructurado de",
+        "keywords": [
+            "transformación",
+            "personajes",
+            "espacio",
+            "análisis comparativo"
+        ]
+    },
+    "a4": {
+        "title": "Cómo la transformación construye a los personajes y el espacio en Alicia en el país de las maravillas y Los juegos del hambre",
+        "author": "Chantal Talavera Esparza",
+        "abstract": "Comparar y Contrastar: Exponer la semejanzas y diferencias entre dos o más elementos a situaciones refiriéndose constantemente a ambos",
+        "keywords": [
+            "transformación",
+            "personajes",
+            "espacio",
+            "análisis comparativo"
+        ]
+    },
+    "a5": {
+        "title": "Alicia en el país de las maravillas y Los juegos del hambre: transformación, personaje y espacio",
+        "author": "Montserrat Amozorrutia Castañeda",
+        "abstract": ", pues facilita identificar semejanzas y diferencias en la forma en que distintas obras representan la realidad, los conflictos y las experiencias humanas.",
+        "keywords": [
+            "transformación",
+            "personajes",
+            "espacio",
+            "análisis comparativo"
+        ]
+    },
+    "a6": {
+        "title": "La relación entre la transformación de los personajes y el espacio en Alicia en el país de las maravillas y Los juegos del hambre",
+        "author": "Miranda Osorio Martínez",
+        "abstract": "La película Alicia en el país de las maravillas dirigida por Tim Burton en 2010 y la novela Los juegos del hambre de Suzanne Collins publicada en 2008 presentan protagonistas que pasan por procesos de cambio influenciados por los espacios en los que se desarrollan. La primera pertenece al género de fantasía con elementos de crecimiento personal, mientras que la segunda se ubica dentro de la ficción distópica y también aborda la formación del personaje. A pesar de sus diferencias, ambas",
+        "keywords": [
+            "transformación",
+            "personajes",
+            "espacio",
+            "análisis comparativo"
+        ]
+    },
+    "a7": {
+        "title": "La transformación del personaje a través del espacio en Alicia en el país de las maravillas y Los juegos del hambre",
+        "author": "Isabella Zermeño Uribe",
+        "abstract": ", el análisis de personajes y espacio permite identificar similitudes y diferencias entre obras, así como comprender cómo cada autor construye su visión del mundo. Estos elementos funcionan como herramientas clave para interpretar los temas, los conflictos y los mensajes implícitos en los textos literarios, facilitando una lectura crítica y profunda.",
+        "keywords": [
+            "transformación",
+            "personajes",
+            "espacio",
+            "análisis comparativo"
+        ]
+    },
+    "a8": {
+        "title": "Transformación en el espacio y los personajes: un análisis comparativo de El mago de Oz y Alicia en el país de las maravillas",
+        "author": "Regina Carrillo Plata",
+        "abstract": ": Lengua y Literatura — Prueba 2 | Ensayo Comparativo",
+        "keywords": [
+            "transformación",
+            "personajes",
+            "espacio",
+            "análisis comparativo"
+        ]
+    },
+    "r1": {
+        "title": "El mago de Oz — Lyman Frank Baum (Alianza Editorial, 2014)",
+        "author": "Reseña de Regina Carrillo Plata",
+        "abstract": "La novela de Baum construye un espacio fantástico cromáticamente codificado cuya función no es decorativa sino estructuralmente transformadora.",
+        "keywords": [
+            "reseña",
+            "El mago de Oz",
+            "espacio",
+            "transformación"
+        ]
+    },
+    "r2": {
+        "title": "Alice in Wonderland — Tim Burton, dir. (Walt Disney Pictures, 2010)",
+        "author": "Reseña de Natalia González Hefferan",
+        "abstract": "La reinterpretación de Burton desplaza el eje de la aventura lúdica hacia una crisis de identidad existencial.",
+        "keywords": [
+            "reseña",
+            "Alicia",
+            "Tim Burton",
+            "identidad"
+        ]
+    },
+    "r3": {
+        "title": "Los juegos del hambre — Suzanne Collins (Scholastic, 2008)",
+        "author": "Reseña del Equipo Editorial",
+        "abstract": "La arena de los Juegos del Hambre funciona como un dispositivo de control que regula el comportamiento de los participantes.",
+        "keywords": [
+            "reseña",
+            "Los juegos del hambre",
+            "Katniss",
+            "distopía"
+        ]
+    }
+};
+
+  const fullTexts = {
+    "present": "<h4>Protocolo completo</h4>\n<p>Protocolo de Investigación</p>\n<p>Transformación en el espacio y los personajes: un análisis comparativo de El mago de Oz y Alicia en el país de las maravillas Concepto clave</p>\n<h4>Transformación</h4>\n<h4>Pregunta de investigación general</h4>\n<p>Interpreta como se transforman los personajes a través del espacio y el tiempo en las dos obras estudiadas.</p>\n<h4>Preguntas de investigación particulares</h4>\n<p>1. ¿De qué manera el espacio fantástico funciona como detonador de la transformación interna de los personajes en El mago de Oz y Alicia en el país de las maravillas? 2. ¿Qué similitudes y diferencias existen entre los procesos de transformación de Dorothy y Alicia como protagonistas de sus respectivos mundos? 3. ¿Cómo influye el tiempo narrativo en la transformación de los personajes dentro de cada obra?</p>\n<h4>Objetivo general</h4>\n<p>Comparar y contrastar cómo ocurre la transformación en el espacio y en los personajes de las dos obras literarias.</p>\n<h4>Objetivos particulares</h4>\n<p>1. Interpretar cómo se transforman los personajes a través del espacio y el tiempo en las dos obras estudiadas. 2. Identificar los elementos espaciales que impulsan los cambios en los personajes de ambas obras. 3. Analizar las similitudes y diferencias en los procesos de transformación de Dorothy y Alicia</p>\n<p>como protagonistas.</p>\n<h4>Variables del proyecto</h4>\n<h4>Término de instrucción: Comparar y contrastar</h4>\n<h4>Pregunta: Compara y contrasta cómo ocurre la transformación en el espacio y en los</h4>\n<h4>personajes</h4>\n<p>de las dos obras literarias.</p>\n<h4>Texto 1.</h4>\n<p>1. Variable literaria: Lyman Frank Baum, El mago de Oz 2. Variable conceptual: Transformación 3. Variable Teórica: Personajes</p>\n<h4>Texto 2.</h4>\n<p>1. Variable literaria: Tim Burton, Alicia en el país de las maravillas 2. Variable conceptual: Transformación 3. Variable Teórica: Espacio</p>\n<h4>Marco teórico</h4>\n<h4>Transformación</h4>\n<p>Paul Ricoeur (1995) en Tiempo y narración plantea que los personajes literarios no son estáticos, sino que su identidad se construye y reconstruye a lo largo del relato a través de lo que denomina identidad narrativa. Desde esta perspectiva, la transformación no es un accidente del relato, sino su motor fundamental. De forma complementaria, Joseph Campbell (1949) en El héroe de las mil caras propone el arquetipo del viaje del héroe, una estructura en la que el protagonista parte de un mundo conocido, atraviesa pruebas en un mundo desconocido y regresa transformado. Tanto Dorothy como Alicia responden con claridad a este esquema. Espacio literario Mijaíl Bajtín (1989) desarrolla el concepto de cronotopo, que describe la unión inseparable del</p>\n<p>espacio y el tiempo dentro de la narrativa. Para Bajtín, el cronotopo determina las condiciones en las que los personajes actúan y se transforman; el espacio no es un decorado, sino una fuerza activa del relato. Gaston Bachelard (1957), por su parte, en La poética del espacio analiza cómo ciertos espacios, particularmente los fantásticos o imaginarios, generan en el ser humano experiencias de transformación interior profunda. Tanto Oz como el País de las Maravillas funcionan como estos espacios cargados de significado simbólico.</p>\n<h4>Personajes</h4>\n<p>Vladimir Propp (1928) en Morfología del cuento estableció funciones narrativas que los</p>\n<h4>personajes cumplen dentro del relato, lo cual permite identificar roles como el héroe, el</h4>\n<p>auxiliar o el antagonista en ambas obras. E. M. Forster (1927) distingue entre personajes planos y redondos, siendo los segundos aquellos que experimentan una evolución a lo largo de la historia, categoría en la que encajan las protagonistas de estas dos obras.</p>\n<h4>Marco conceptual</h4>\n<p>1. Transformación La transformación es el concepto central que articula este proyecto. En términos literarios, se entiende como el proceso mediante el cual un personaje, un espacio o una situación narrativa experimenta un cambio sustancial a lo largo del relato, ya sea físico, emocional, identitario o simbólico. Ricoeur (1995) señala que la identidad de un personaje no es fija, sino que se narra: el personaje es en la medida en que cambia. En el contexto de El mago de Oz y Alicia en el país de las maravillas, la transformación opera en dos dimensiones simultáneas: la interna, referida a la evolución emocional y psicológica de los personajes, y la externa, vinculada a los cambios físicos y espaciales que los rodean. 2. Espacio literario El espacio literario no se limita a la descripción del lugar donde ocurren los hechos; es una construcción narrativa con funciones semánticas y simbólicas. Bajtín (1989) plantea que el espacio está siempre unido al tiempo y que juntos condicionan la acción de los personajes.</p>\n<p>Bachelard (1957) añade que los espacios imaginarios, como los que aparecen en la literatura fantástica, tienen la capacidad de provocar en el lector y en el propio personaje una experiencia de extrañamiento que abre la puerta a la transformación. En ambas obras analizadas, Oz y el País de las Maravillas son espacios que no solo enmarcan la historia, sino que la generan: sin esos mundos, la transformación de los personajes no sería posible.</p>\n<h4>3. Personajes</h4>\n<p>El personaje literario es la entidad que encarna y experimenta la transformación dentro del relato. Propp (1928) identificó que los personajes cumplen funciones narrativas que estructuran el cuento, mientras que Forster (1927) introdujo la distinción entre personajes planos, que no cambian, y personajes redondos, que evolucionan de manera creíble y compleja. Dorothy, en El mago de Oz, y Alicia, en la obra de Tim Burton, son personajes redondos cuya</p>\n<h4>transformación</h4>\n<p>constituye el núcleo dramático de cada historia. Ambas parten de una posición de incertidumbre o desequilibrio y, a través del viaje por un espacio fantástico, descubren aspectos nuevos de su identidad.</p>\n<h4>Justificación</h4>\n<p>Desde mi punto de vista personal, este proyecto me ayuda a poder compartir junto a mis compañeras algunas de las cosas que nos gustan sobre la literatura de una forma creativa. Al hacer este proyecto siento que no solo estamos leyendo y analizado El mago de Oz o Alicia en el país de las maravillas, sino que todo eso que aprendemos, lo transformamos en una revista y eso me encanta, ya que El mago de Oz es uno de mis textos literarios favoritos. Además siento que este proyecto nos ayuda a aprender más cómo desarrollar nuestras propias críticas y así entendemos mejor cómo los personajes cambian según el espacio y tiempo que de alguna manera también pasa en la vida real.</p>\n<p>En lo académico, este proyecto nos ayuda a fortalecer habilidades que siento que muchas veces</p>\n<p>nos fallan como analizar o comparar y contrastar, también nos ayuda a saber cómo organizar la información de mejor manera. Comparar y contrastar dos obras desde dos variables diferentes las cuales son personajes y espacio, hace que en verdad aprendamos ya que sí tenemos que profundizar en el texto no solo leer de qué se trata. También al hacer la revista nos ayuda a ver como es un texto más formal, en donde debemos presentar un contenido claro y bien fundamentado, si lo hacemos bien ya aprendimos demasiado para trabajos futuros. Y por último, este proyecto se conecta con CAS porque me puede ayudar en las tres partes: en la creatividad porque hacer la revista desde diseñar y hacerla ya completa necesita mucha creatividad, en acción es todo lo que hacemos para tener el contenido, analizar las obras y chance investigar un poco más sobre ellas y en el servicio se puede reflejar en nuestra intención de querer enseñar lo que aprendimos por medio de la revista, de esta manera podemos ver que este trabajo no es solo eso es que también podemos ayudar a otras personas aprender más.</p>\n<h4>Referencias bibliográficas (formato APA)</h4>\n<p>Bachelard, G. (2000). La poética del espacio (E. de Champourcin, Trad.). Fondo de Cultura Económica. (Obra original publicada en 1957) Bajtín, M. (1989). Teoría y estética de la novela (H. S. Kriúkova y V. Cazcarra, Trads.). Taurus. (Obra original publicada en 1975) Baum, L. F. (2014). El mago de Oz (M. Antonia Menini, Trad.). Alianza Editorial. (Obra original publicada en 1900) Burton, T. (Director). (2010). Alice in Wonderland [Película]. Walt Disney Pictures. Campbell, J. (1959). El héroe de las mil caras: psicoanálisis del mito (L. J. Hernández, Trad.). Fondo de Cultura Económica. (Obra original publicada en 1949) Forster, E. M. (1983). Aspectos de la novela (G. Lorenzo, Trad.). Debate. (Obra original publicada en 1927) Propp, V. (1985). Morfología del cuento (L. Ortiz, Trad.). Akal. (Obra original publicada en 1928)</p>\n<p>Ricoeur, P. (1995). Tiempo y narración III: el tiempo narrado (A. Neira, Trad.). Siglo XXI. (Obra original publicada en 1985)</p>",
+    "a1": "<h4>Texto completo</h4>\n<p>La obra El Mago de Oz fue escrita por Lyman Frank Baum en el año de 1900, se trata de una novela de fantasía infantil que narra el viaje de Dorothy a un mundo mágico donde busca regresar a casa; en esta obra se aborda el concepto clave de transformación ya que la protagonista experimenta un cambio interno a través de su recorrido por distintos espacios estructurados. Por otro lado, Alicia en el País de las Maravillas, dirigida por Tim Burton en el año 2010 (basada en la obra original de Lewis Carroll), se trata de una película de fantasía que presenta un mundo ilógico y cambiante; en esta obra se aborda el concepto clave de transformación ya que Alicia enfrenta cambios constantes en su identidad influenciados por un espacio inestable. El objetivo de este ensayo es comparar y contrastar cómo ocurre la transformación en el espacio y en los personajes en ambas obras, analizando la relación entre entorno y desarrollo personal. La transformación de los personajes ocurre de manera guiada en El Mago de Oz y de manera caótica en Alicia en el País de las Maravillas, lo cual se debe a que el tipo de espacio en cada obra influye directamente en la forma en la que los personajes evolucionan. En el caso de Dorothy, su recorrido sigue una estructura clara representada por el camino amarillo, lo que refleja el “viaje del héroe” planteado por Campbell (2004), donde cada etapa contribuye a su crecimiento personal y a la adquisición de aprendizajes específicos. En contraste, Alicia se enfrenta a un entorno cambiante que rompe constantemente la lógica, lo cual, según Deleuze (1990), genera una identidad inestable que no se construye de forma lineal. Esto permite concluir que mientras Dorothy experimenta una transformación progresiva y ordenada, Alicia vive un proceso más fragmentado y confuso, evidenciando dos formas distintas de entender el crecimiento personal. Asimismo, el espacio narrativo funciona como un elemento activo que impulsa la transformación de los personajes en ambas obras, aunque de maneras distintas. Esto se debe a que el entorno no solo actúa como un escenario, sino que condiciona las experiencias, decisiones y comportamientos de los personajes. De acuerdo con Bal (2009), el espacio influye directamente en el desarrollo narrativo, lo cual se observa en El Mago de Oz, donde cada lugar tiene una función específica dentro del viaje de Dorothy, facilitando su aprendizaje. En cambio, en Alicia en el País de las Maravillas, el espacio es impredecible y</p>\n<p>constantemente cambiante, generando incertidumbre y cuestionamiento, lo que se relaciona con lo fantástico descrito por Todorov (1975). Esto demuestra que mientras en Oz el espacio guía la transformación, en Alicia la desafía, haciendo que el proceso sea más introspectivo y ligado a la duda. Por otra parte, la transformación de los personajes en ambas obras refleja un proceso de</p>\n<h4>desarrollo interno relacionado con la identidad y el crecimiento emocional, ya que ambos</h4>\n<p>protagonistas enfrentan situaciones que los obligan a cambiar su forma de percibirse a sí mismos. Según Bettelheim (1976), los cuentos de fantasía permiten representar conflictos internos de manera simbólica, lo cual se observa en Dorothy, quien aprende el valor del hogar y su propia capacidad para superar obstáculos, mientras que Alicia experimenta cambios físicos como crecer o encogerse, los cuales simbolizan su proceso de adaptación y cuestionamiento de la realidad (Carroll, 1865/2010). Esto permite entender que, aunque los procesos son distintos, ambos personajes atraviesan un desarrollo significativo que refleja experiencias reales del crecimiento humano. Finalmente, los personajes secundarios también cumplen un papel importante en la transformación del protagonista, ya que en El Mago de Oz refuerzan el desarrollo personal, mientras que en Alicia en el País de las Maravillas contribuyen a la confusión identitaria. Esto se explica a partir de que la interacción con otros personajes influye en la construcción del cambio. De acuerdo con Propp (1968), los personajes cumplen funciones específicas dentro de la narrativa; en Oz, los acompañantes de Dorothy representan cualidades que ya existen en ellos (inteligencia, corazón y valentía), lo que refuerza una transformación afirmativa. En contraste, en Alicia los personajes son absurdos y contradictorios, lo que intensifica la incertidumbre sobre la identidad de la protagonista. Esto permite concluir que en Oz la transformación consiste en descubrir lo que ya se posee, mientras que en Alicia implica cuestionar constantemente quién se es. En conclusión, ambas obras presentan la transformación como un elemento central, pero lo hacen de manera distinta dependiendo del espacio narrativo y la estructura del mundo fantástico. Mientras El Mago de Oz muestra una transformación guiada, estructurada y orientada al autodescubrimiento, Alicia en el País de las Maravillas presenta una transformación caótica, cambiante y ligada a la incertidumbre de la identidad. Esto confirma que el espacio no solo acompaña la transformación, sino que la define, tal como lo plantea Ryan (2014), ya que cada entorno genera diferentes experiencias que moldean el desarrollo del personaje. Finalmente, ambas obras demuestran que la fantasía funciona como una metáfora del crecimiento humano, permitiendo explorar procesos internos de cambio desde distintas perspectivas.</p>",
+    "a2": "<h4>Párrafo 1 – Introducción</h4>\n<p>En este ensayo se analizará cómo se transforma la perspectiva de los personajes en El Mago de Oz de Lyman Frank Baum (1900) y Alicia en el país de las maravillas de Tim Burton (2010), ambas obras del género fantástico que responden al subgénero del viaje iniciático. Ambas narrativas sitúan a sus protagonistas en espacios ajenos que desestabilizan su percepción inicial de la realidad. A partir de la variable conceptual de la transformación y la variable teórica de los</p>\n<p>personajes, es posible interpretar estos cambios como procesos estructurales de construcción de significado. Por ello, el objetivo es comparar y contrastar cómo la transformación de los</p>\n<h4>personajes redefine su perspectiva dentro de cada obra.</h4>\n<h4>Párrafo 2 – Semejanzas</h4>\n<p>Ambas obras coinciden en que la transformación de los personajes implica una reconfiguración progresiva de su perspectiva. Tanto Dorothy como Alicia atraviesan experiencias que cuestionan sus certezas iniciales, lo que evidencia un proceso de evolución narrativa. Esto se sustenta en la noción de Forster (1927), quien afirma que los personajes “are capable of surprising in a convincing way”, es decir, poseen la capacidad de transformarse de manera coherente dentro del relato. En este sentido, considero que ambas protagonistas encarnan un proceso de aprendizaje que no solo modifica su comportamiento, sino también su interpretación del mundo.</p>\n<h4>Párrafo 3 – Diferencias</h4>\n<p>No obstante, las obras difieren en la naturaleza y dirección de dicha transformación. En El Mago de Oz, la transformación de Dorothy responde a una estructura narrativa clásica que la conduce a un nuevo equilibrio, mientras que en Alicia en el país de las maravillas el cambio de Alicia es más fragmentado y vinculado a una crisis de identidad. Esta diferencia puede explicarse a partir de Todorov (1971), quien señala que “el relato comienza con un equilibrio… y concluye con un nuevo equilibrio”, modelo que se ajusta más claramente al viaje de Dorothy que al de Alicia. Desde una perspectiva crítica, esto evidencia que la transformación en Oz es más lineal y resolutiva, mientras que en Alicia es más ambigua y reflexiva, lo que impacta de forma distinta la perspectiva final de cada personaje.</p>\n<h4>Conclusión</h4>\n<p>Las tesis que se presentaron en este texto fueron que ambas obras comparten una transformación significativa de sus personajes, pero difieren en la forma en que dicha transformación se articula narrativamente. A través del análisis de las variables de personajes y transformación, se</p>\n<p>identificó que Dorothy y Alicia modifican su perspectiva a partir de sus experiencias, aunque mediante procesos estructuralmente distintos. Esto permite afirmar que la construcción del personaje es un elemento determinante en la producción de significado dentro de la narrativa. En conclusión, la transformación no solo configura el desarrollo del personaje, sino que redefine su manera de interpretar la realidad.</p>",
+    "a3": "<h4>1. Introducción</h4>\n<p>La película Alicia en el País de las Maravillas, dirigida por Tim Burton en 2010, se inscribe en el género fantástico con un subgénero de fantasía oscura, y presenta a Alicia en un mundo donde las nociones de tiempo y espacio se fragmentan, generando una experiencia narrativa inestable que refleja su conflicto identitario. Por otro lado, El mago de Oz, escrita por L. Frank Baum en 1900, pertenece a la fantasía infantil y narra el viaje estructurado de Dorothy a través de un mundo mágico donde cada experiencia contribuye a su desarrollo personal. Ambas obras comparten el concepto clave de transformación, entendido como el cambio en la identidad del personaje a través de su interacción con el entorno. Desde el</p>\n<h4>marco teórico, el tiempo narrativo puede ser manipulado como elemento estructural o</h4>\n<p>subjetivo (Genette, 1980), mientras que el espacio condiciona su percepción (Bal, 2009). En este sentido, el presente ensayo sostiene que, mientras en Alicia en el País de las Maravillas la transformación se construye a través de un tiempo distorsionado que fragmenta la identidad, en El mago de Oz esta se desarrolla mediante un tiempo lineal que organiza y clarifica el proceso de cambio.</p>\n<h4>2. Diálogo</h4>\n<p>El uso del diálogo evidencia claramente esta diferencia temporal, ya que, mientras en Alicia en el País de las Maravillaslas conversaciones son ilógicas, circulares y muchas veces contradictorias —lo cual interrumpe la progresión temporal y genera una sensación de estancamiento—, en El mago de Oz los diálogos funcionan como mecanismos de avance narrativo que impulsan el recorrido de Dorothy. Esto sugiere que, en Alicia, el tiempo se experimenta como fragmentado y subjetivo, en concordancia con lo planteado por Genette (1980), mientras que en Oz se mantiene una secuencia cronológica que permite una evolución progresiva. En consecuencia, el diálogo no solo construye interacción, sino que regula el ritmo temporal y, por lo tanto, condiciona la claridad de la transformación.</p>\n<h4>2.2 Monólogo</h4>\n<p>De manera similar, el monólogo refuerza esta oposición, pues mientras Alicia presenta reflexiones internas que evidencian un tiempo psicológico —en el cual su percepción domina sobre la cronología—, Dorothy expresa sus pensamientos de forma directa sin alterar el flujo narrativo. Esto implica que, en Alicia, la transformación se vuelve introspectiva y compleja, ya que ocurre dentro de un tiempo subjetivo, mientras que en Oz se mantiene vinculada a una progresión externa. Así, el monólogo en Alicia fragmenta la experiencia temporal, mientras que en Oz la acompaña, lo cual evidencia que la forma de</p>\n<h4>representación interna del personaje impacta directamente en la construcción del tiempo.</h4>\n<h4>2.3 Aparte</h4>\n<p>Asimismo, los apartes o rupturas discursivas refuerzan esta diferencia, ya que, mientras en Alicia aparecen de forma implícita como interrupciones que rompen la lógica narrativa y alteran la continuidad temporal, en El mago de Ozprácticamente no se utilizan, manteniendo así una coherencia estructural. Esto confirma, desde la perspectiva de Bal (2009), que la</p>\n<p>organización del discurso influye en la percepción del tiempo, ya que una narrativa fragmentada genera una experiencia temporal inestable. En consecuencia, Alicia presenta una transformación más difusa, mientras que Oz ofrece una evolución más definida.</p>\n<h4>3. Acciones (didascalias y acotaciones)</h4>\n<p>En cuanto a las acciones, se observa que, mientras en Alicia los eventos están marcados por cambios abruptos en el espacio —transformaciones físicas, alteraciones del entorno— que desestabilizan la secuencia temporal, en El mago de Oz las acciones siguen una progresión lógica donde cada evento se encadena con el anterior. Esto evidencia que, mientras el espacio surrealista en Alicia distorsiona el tiempo (Bal, 2009), el espacio estructurado en Oz lo organiza. En consecuencia, la transformación de Alicia ocurre en un contexto caótico que dificulta su interpretación, mientras que la de Dorothy se desarrolla de manera progresiva y comprensible.</p>\n<h4>4. Personajes</h4>\n<p>Esta diferencia se refleja directamente en los personajes, ya que, mientras Alicia experimenta una transformación interna condicionada por un tiempo fragmentado que refleja su incertidumbre, Dorothy atraviesa un proceso de cambio más evidente gracias a la linealidad temporal de su viaje. Esto sugiere que el tiempo no solo organiza los eventos, sino que también define la forma en que se construye la identidad del personaje. Así, mientras el tiempo subjetivo genera una transformación introspectiva, el tiempo lineal facilita una evolución clara y observable.</p>\n<p>5. RyF (Recursos y formas) En términos de recursos y formas, Alicia en el País de las Maravillas utiliza el absurdo, la ruptura de la lógica y la estética surrealista para construir un tiempo no lineal, lo cual genera una transformación simbólica y ambigua. En contraste, El mago de Oz emplea una estructura narrativa clásica que organiza el tiempo en una secuencia clara de inicio,</p>\n<h4>desarrollo y desenlace. Esto evidencia que la forma narrativa condiciona la percepción del</h4>\n<p>tiempo y, en consecuencia, el tipo de transformación que experimenta el personaje.</p>\n<h4>6. Representación</h4>\n<p>Finalmente, la representación del tiempo en ambas obras consolida esta oposición, ya que, mientras en Alicia se presenta como flexible, inestable y subjetivo —reflejando el estado emocional del personaje—, en Oz se configura como continuo, lineal y orientador. Esto confirma que el tiempo no es solo un elemento estructural, sino también interpretativo, ya que influye en cómo el receptor comprende la transformación del personaje.</p>\n<h4>7. Conclusión</h4>\n<p>En conclusión, aunque ambas obras abordan el concepto de transformación, difieren significativamente en la manera en que el tiempo influye en este proceso. Mientras que Alicia en el País de las Maravillas presenta un tiempo distorsionado que fragmenta la identidad y genera una transformación más introspectiva, El mago de Oz emplea un tiempo lineal que organiza y clarifica el cambio del personaje. Por lo tanto, se puede afirmar que la estructura temporal no solo organiza la narrativa, sino que condiciona directamente la forma en que se construye y se interpreta la transformación, lo cual confirma su papel fundamental dentro del análisis literario (Bal, 2009; Genette, 1980).</p>",
+    "a4": "<h4>0 Termino de instrucción:</h4>\n<p>Comparar y Contrastar: Exponer la semejanzas y diferencias entre dos o más elementos a situaciones refiriéndose constantemente a ambos</p>\n<h4>Texto 1.</h4>\n<p>1. V. Literaria: Alicia en el país de las maravillas, Tim Burton 2. V. Conceptual: Transformación 3. V. Teórica: Personajes</p>\n<h4>Texto 2.</h4>\n<p>1. V. Literaria: Los juegos del hambre, Suzanne Collins 2. V. Conceptual: Transformación 3. V. Teórica: Espacio</p>\n<h4>Pregunta específica/Compara y contrasta:</h4>\n<p>Como la transformación construye a los personajes y el espacio en las dos obras estudiadas.</p>\n<h4>Objetivo Específico:</h4>\n<p>Comparar y contrastar cómo la transformación construye a los personajes y el espacio en ambas obras estudiadas.</p>\n<h4>Pregunta Específica:</h4>\n<p>Interpreta cómo la transformación construye a los personajes a través del espacio y el tiempo en dos obras estudiadas</p>\n<h4>Objetivo General:</h4>\n<p>Interpretar cómo la transformación construye a los personajes a través del espacio y el tiempo en dos obras estudiadas.</p>\n<h4>JUSTIFICACIÓN</h4>\n<p>motivos Decidí hacer esta investigación porque me interesa entender cómo cambian los</p>\n<h4>personajes y los espacios dentro de una historia. Siento que comparar y contrastar</h4>\n<p>dos obras me ayuda a ver mejor las diferencias y similitudes, y así entender más a fondo lo que los autores quieren mostrar sobre la transformación. aprendizaje Con este trabajo quiero aprender cómo la transformación afecta tanto a los personajes como al lugar donde están. Escogí Alicia en el país de las maravillas de Tim Burton y</p>\n<p>Los juegos del hambre de Suzanne Collins porque, aunque son muy diferentes, en las dos se ve claramente cómo los personajes cambian según su entorno. Alicia cambia en un mundo más imaginario, mientras que Katniss cambia en uno más real y difícil, y eso se me hace interesante de comparar. CAS Creo que esta investigación le puede servir a otras personas porque ayuda a entender cómo el entorno influye en las personas, lo cual también ocurre en la vida real. Por ejemplo, al leer o escuchar este análisis, otros pueden identificar cómo los cambios de espacio afectan a los personajes y relacionarlo con sus propias experiencias, lo que demuestra que el análisis sí genera reflexión en quien lo recibe, además, puede hacer que otros reflexionen sobre sus propios cambios y entiendan mejor a los demás.</p>\n<h4>MARCO TEÓRICO</h4>\n<p>En el análisis literario, los personajes y el espacio son elementos fundamentales para la construcción del significado de una obra. Los personajes se entienden como las entidades que llevan a cabo las acciones dentro de la narrativa y a través de las cuales el lector puede interpretar los conflictos, valores y transformaciones que plantea el</p>\n<h4>texto. Según el teórico E. M. Forster, los personajes pueden clasificarse como “planos”</h4>\n<p>o “redondos”, dependiendo de su nivel de complejidad y desarrollo a lo largo de la historia, siendo los</p>\n<h4>personajes</h4>\n<p>redondos aquellos que presentan cambios significativos, lo que los vincula directamente con el concepto de transformación. Por otro lado, el espacio literario no se limita únicamente al lugar físico donde ocurren los hechos, sino que también incluye dimensiones simbólicas, sociales y psicológicas que influyen en el desarrollo de los personajes. De acuerdo con Mijaíl Bajtín, el concepto de “cronotopo” explica la relación entre el tiempo y el espacio dentro de la narrativa, mostrando cómo estos elementos están interconectados y condicionan las</p>\n<h4>acciones y transformaciones de los personajes. Esto permite entender que el entorno</h4>\n<p>no es un simple escenario, sino un factor activo en la construcción de la historia. En este sentido, la transformación se presenta como un proceso clave que articula tanto a los personajes como al espacio, ya que los cambios que experimentan los individuos están profundamente ligados a las condiciones del entorno en el que se desarrollan. A partir de este enfoque teórico, es posible comparar y contrastar cómo distintas obras representan la transformación, analizando de qué manera los</p>\n<h4>personajes evolucionan y cómo el espacio contribuye a ese proceso, permitiendo una</h4>\n<p>interpretación más profunda de los textos literarios.</p>\n<h4>MARCO CONCEPTUAL</h4>\n<p>El concepto de transformación en la literatura se refiere al proceso de cambio que experimentan los personajes, el espacio o incluso la estructura de la obra a lo largo de la narrativa. Este cambio puede ser físico, psicológico o simbólico, y suele estar relacionado con los conflictos que enfrentan los personajes. Según E. M. Forster, los</p>\n<h4>personajes más complejos son aquellos que evolucionan con el tiempo, lo que implica</h4>\n<p>una transformación que les da mayor profundidad y realismo dentro de la historia. Además, la transformación también puede entenderse como una herramienta narrativa que permite mostrar el desarrollo interno de los personajes en relación con su entorno. De acuerdo con Mijaíl Bajtín, los cambios en los personajes están estrechamente vinculados al tiempo y al espacio en el que se desarrollan, lo que refuerza la idea de que la transformación no ocurre de manera aislada, sino en interacción con el contexto. En este sentido, la transformación es un elemento clave para el análisis comparativo de obras literarias, ya que permite identificar cómo diferentes autores representan los procesos de cambio. A través de este concepto, es posible analizar cómo los personajes evolucionan, cómo el espacio influye en ellos y qué significado tiene ese cambio dentro de cada obra. Esto facilita comparar y contrastar distintas narrativas, entendiendo tanto sus similitudes como sus diferencias en la forma de representar la transformación.</p>\n<h4>fuentes apa</h4>\n<p>Forster, E. M. (1983). Aspectos de la novela. Debate.https://es.scribd.com/document/537455165/E-M-Forster-Aspectos-de-La-Nove la Bajtín, M. (1989). Teoría y estética de la novela. Taurus.https://monoskop.org/images/6/6b/Bajtin_Mijail_Teoria_y_estetica_de_la_novel a.pdf Chatman, S. (1990). Historia y discurso: La estructura narrativa en la novela y el cine. Taurus.https://archive.org/details/historiaydiscurs0000chat Genette, G. (1989). Figuras III. Lumen.https://monoskop.org/images/8/8e/Genette_Gerard_Figuras_III.pdf Campbell, J. (1959). El héroe de las mil caras. Fondo de Cultura Económica.https://archive.org/details/el-heroe-de-las-mil-caras</p>\n<p>Frye, N. (1977). Anatomía de la crítica. Monte Ávila Editores.https://archive.org/details/anatomia-de-la-critica Bajtín, M. (1982). Estética de la creación verbal. Siglo XXI Editores.https://monoskop.org/images/0/0a/Bajtin_Mijail_Estetica_de_la_creacion_verb al.pdf Greimas, A. J. (1976). Semántica estructural. Gredos.https://archive.org/details/semioticaestructuralgreimas</p>",
+    "a5": "<h4>Texto completo</h4>\n<p>, pues facilita identificar semejanzas y diferencias en la forma en que distintas obras representan la realidad, los conflictos y las experiencias humanas.</p>\n<h4>APA</h4>\n<p>Mieke Bal Bal, M. (2009). Narratology: Introduction to the theory of narrative (3rd ed.). University of Toronto Press. Gérard Genette Genette, G. (1980). Narrative discourse: An essay in method (J. E. Lewin, Trans.). Cornell University Press. (Original work published 1972) Seymour Chatman Chatman, S. (1978). Story and discourse: Narrative structure in fiction and film. Cornell University Press. E. M. Forster Forster, E. M. (1927). Aspects of the novel. Edward Arnold.</p>\n<h4>Marco conceptual</h4>\n<p>El concepto de transformación en la literatura se refiere al proceso de cambio que experimentan los elementos de una obra, especialmente los personajes, a lo largo del desarrollo narrativo. Este cambio puede ser de tipo psicológico, emocional, social o moral, y suele estar vinculado a los conflictos y experiencias que enfrentan dentro de la historia. Desde la teoría narrativa, Tzvetan Todorov plantea que toda narración implica una transformación de un estado inicial a uno final. Es decir, las historias parten de una situación de equilibrio, pasan por una ruptura o conflicto, y concluyen en un nuevo equilibrio, lo que evidencia un proceso de cambio estructural. En este sentido, la transformación no solo afecta a los personajes, sino también a la configuración general de la historia. Por otro lado, Seymour Chatman señala que los personajes evolucionan a partir de las acciones y eventos que enfrentan dentro del relato. Esta evolución constituye una forma de transformación, ya que implica modificaciones en su forma de pensar, actuar o percibir el mundo. Así, los personajes no son estáticos, sino dinámicos, y su desarrollo es clave para comprender el significado de la obra. Asimismo, desde una perspectiva más simbólica, Carl Gustav Jung propone que los procesos de cambio en las narraciones pueden interpretarse como reflejos del</p>\n<h4>desarrollo interno del ser humano, especialmente en lo relacionado con la identidad</h4>\n<p>y el autoconocimiento. De esta manera, la transformación en la literatura no solo representa cambios externos, sino también procesos internos profundos. En conjunto, el concepto de transformación permite analizar cómo los textos literarios representan el cambio y la evolución, tanto a nivel estructural como en los</p>\n<h4>personajes. Su estudio resulta fundamental en un ensayo comparativo, ya que</h4>\n<p>posibilita identificar cómo distintas obras abordan los procesos de cambio y qué significado adquieren dentro de cada contexto narrativo.</p>\n<h4>Fuentes APA</h4>\n<p>Tzvetan Todorov Todorov, T. (1977). The poetics of prose. Cornell University Press. Seymour Chatman Chatman, S. (1978). Story and discourse: Narrative structure in fiction and film. Cornell University Press. Carl Gustav Jung Jung, C. G. (1968). The archetypes and the collective unconscious (2nd ed.). Princeton University Press.</p>\n<p>Ensayo comparativo</p>\n<h4>Introducción</h4>\n<p>Las obras Alicia en el país de las maravillas dirigida por Tim Burton (2010) y Los juegos del hambre escrita por Suzanne Collins (2008) pertenecen a géneros distintos, siendo la primera una película de fantasía con subgénero de aventura surrealista, y la segunda una novela distópica juvenil con subgénero de ciencia ficción. Ambas presentan protagonistas femeninas que atraviesan procesos de transformación dentro de contextos contrastantes: Alicia en un mundo absurdo que cuestiona su identidad, y Katniss en un sistema opresivo que redefine su papel social. El concepto clave presente en ambas obras es la transformación, analizada a través de las variables de personaje y espacio. El objetivo de este ensayo es comparar y contrastar cómo dicha transformación construye tanto a los personajes como a sus respectivos espacios, evidenciando la relación entre el entorno y el</p>\n<h4>desarrollo individual.</h4>\n<h4>Desarrollo</h4>\n<p>En Alicia en el país de las maravillas, la transformación del personaje se construye principalmente a través de un espacio simbólico que refleja su desarrollo interno, ya que el País de las Maravillas funciona como una proyección de su estado psicológico. La ruptura de la lógica, los cambios constantes de tamaño y los encuentros con personajes absurdos generan en Alicia una sensación de inestabilidad que la obliga a cuestionar su identidad. Este proceso no depende de amenazas externas reales, sino de una exploración interna mediada por el entorno fantástico. Desde el marco teórico, Carl Jung (1964) sostiene que los espacios simbólicos pueden representar el inconsciente, lo que permite interpretar este mundo como una manifestación del crecimiento psicológico del personaje. En consecuencia, la transformación de Alicia se construye desde el interior, utilizando el espacio como un recurso que refleja su evolución personal. Por otro lado, en Los juegos del hambre, la transformación del personaje se desarrolla a partir de un espacio físico hostil que condiciona directamente su comportamiento, debido a que la arena actúa como un mecanismo de control que obliga a Katniss a adaptarse constantemente para sobrevivir. A diferencia de Alicia, su cambio no surge de la introspección, sino de la necesidad de enfrentar situaciones de violencia extrema, lo que redefine su identidad y sus valores. En este sentido, el espacio no es simbólico, sino determinante en la construcción del personaje. Desde una perspectiva teórica, Michel Foucault (1975) plantea que los espacios pueden funcionar como estructuras de poder que regulan el comportamiento humano, lo cual se refleja en la arena como un sistema diseñado para manipular a los participantes. Por lo tanto, la transformación de Katniss está directamente influenciada por su entorno, evidenciando una construcción del personaje a partir de factores externos. Finalmente, aunque ambas obras presentan procesos de transformación, se diferencian en que Alicia en el país de las maravillas privilegia el cambio interno del personaje a través de un espacio simbólico, mientras que Los juegos del hambre</p>\n<p>enfatiza el impacto del entorno externo en la construcción de la identidad. Esta diferencia permite observar dos enfoques narrativos distintos: uno centrado en la introspección y otro en la adaptación a condiciones extremas. Según el enfoque sociocultural, el desarrollo del individuo está influenciado tanto por factores internos como externos (Vygotsky, 1978), lo que permite comprender que ambas transformaciones responden a contextos específicos. En este sentido, la comparación evidencia que el espacio puede funcionar tanto como reflejo del mundo interior del personaje como un agente activo que moldea su comportamiento, consolidando la importancia de la relación entre entorno y transformación.</p>\n<h4>Conclusión</h4>\n<p>En conclusión, ambas obras presentan la transformación como un elemento esencial en la construcción de sus personajes y espacios, aunque difieren en la forma en que este proceso se desarrolla. Mientras Alicia en el país de las maravillas propone una transformación interna mediada por un espacio simbólico, Los juegos del hambre muestra una transformación externa influenciada por un entorno opresivo. Este análisis permite comprender que la relación entre personaje y espacio es clave para interpretar la evolución de los protagonistas, evidenciando que la transformación puede surgir tanto del interior del individuo como de las condiciones que lo rodean.</p>",
+    "a6": "<h4>Texto completo</h4>\n<p>La película Alicia en el país de las maravillas dirigida por Tim Burton en 2010 y la novela Los juegos del hambre de Suzanne Collins publicada en 2008 presentan protagonistas que pasan por procesos de cambio influenciados por los espacios en los que se desarrollan. La primera pertenece al género de fantasía con elementos de crecimiento personal, mientras que la segunda se ubica dentro de la ficción distópica y también aborda la formación del personaje. A pesar de sus diferencias, ambas comparten la transformación como eje principal. En estas obras, el espacio no solo sirve como escenario, sino que influye directamente en el desarrollo de Alicia y Katniss. Por lo tanto, este ensayo busca comparar y contrastar cómo el espacio influye en la transformación de los personajes y cómo esta relación construye significado en cada historia.</p>\n<h4>Párrafo 1</h4>\n<p>En ambas obras, el espacio funciona como un agente que impulsa la evolución de las protagonistas, ya que no actúa únicamente como fondo, sino como un elemento que condiciona sus decisiones y cambia su identidad. Desde la geocrítica, autores como Westphal (2011) y Tally (2013) explican que el espacio genera significado dentro de la narrativa, lo cual se puede ver claramente en Wonderland, que funciona como un lugar de autodescubrimiento, y en Panem, que se presenta como una estructura opresiva que obliga a Katniss a transformarse a través de la supervivencia. Además, Phelan</p>\n<p>(2005) permite entender que esta transformación se construye a partir de las decisiones que cada espacio exige a los personajes. Aunque los procesos son diferentes, en ambos casos el espacio actúa como un catalizador del cambio interno.</p>\n<h4>Párrafo 2</h4>\n<p>La transformación de Alicia y Katniss surge como respuesta al conflicto que cada espacio les impone, ya que ambas protagonistas tienen que adaptarse a las exigencias de su entorno. Según Hutcheon (2006) y Sanders (2006), la transformación implica adaptación y resignificación, lo cual se observa cuando Alicia desarrolla mayor autonomía frente a lo absurdo, mientras que Katniss se convierte en un símbolo de resistencia dentro de un ambiente violento. De igual forma, Genette (1997) ayuda a entender este cambio como una modificación estructural del personaje dentro de la historia, provocada por su interacción con el espacio. Aunque una transformación es más interna y la otra tiene un impacto más social y político, ambas ocurren porque el espacio obliga al personaje a evolucionar.</p>\n<h4>Conclusión</h4>\n<p>Las ideas desarrolladas en los párrafos anteriores permiten confirmar que el espacio actúa tanto como catalizador del desarrollo del personaje como detonante de su transformación. Se demuestra que Wonderland y Panem, aunque son espacios muy distintos, influyen directamente en la construcción de la identidad de las protagonistas mediante el conflicto, la adaptación y el cambio. De esta manera, se responde a la</p>\n<h4>pregunta de investigación al evidenciar que el espacio no es solo un elemento de</h4>\n<p>ambientación, sino una fuerza activa dentro de la transformación de los personajes. En</p>\n<h4>conclusión, ambas obras coinciden en presentar el espacio como un elemento esencial</h4>\n<p>para el desarrollo personal y narrativo.</p>",
+    "a7": "<h4>Texto completo</h4>\n<p>, el análisis de personajes y espacio permite identificar similitudes y diferencias entre obras, así como comprender cómo cada autor construye su visión del mundo. Estos elementos funcionan como herramientas clave para interpretar los temas, los conflictos y los mensajes implícitos en los textos literarios, facilitando una lectura crítica y profunda.</p>\n<h4>Marco conceptual:</h4>\n<p>En el análisis literario, la comprensión de los conceptos clave permite interpretar de manera profunda los textos y establecer relaciones significativas entre ellos, especialmente en un ensayo comparativo. Uno de los conceptos fundamentales es la transformación, entendida como el proceso de cambio que experimentan los personajes, el contexto o incluso la estructura narrativa a lo largo de una obra.</p>\n<p>Desde un enfoque literario, la transformación se refiere a la modificación interna o externa de un personaje, situación o realidad dentro del texto. Este cambio puede ser psicológico, moral, social o físico, y suele estar relacionado con los conflictos que enfrenta el personaje. Según Tzvetan Todorov, las narraciones se estructuran a partir de un equilibrio inicial que se ve alterado por un conflicto, generando un proceso de transformación que conduce a un nuevo equilibrio (Todorov, 1971). Este modelo es clave para comprender cómo el cambio impulsa la narrativa.</p>\n<p>La transformación también puede analizarse desde la evolución de los</p>\n<h4>personajes. De acuerdo con E. M. Forster, los personajes “redondos” son</h4>\n<p>aquellos que tienen la capacidad de cambiar y desarrollarse a lo largo de la historia, lo que los convierte en elementos dinámicos dentro del relato (Forster, 1927). Este tipo de personajes suele ser central en textos donde la transformación es un eje temático principal.</p>\n<p>Además, la transformación no solo ocurre a nivel individual, sino también en relación con el contexto. Según Mikhail Bakhtin, los cambios en el tiempo y el espacio (cronotopo) influyen directamente en la evolución de los</p>\n<h4>personajes y en la manera en que se desarrollan los acontecimientos</h4>\n<p>(Bakhtin, 1981). Esto implica que la transformación está vinculada tanto al entorno como a la experiencia del personaje dentro de ese entorno.</p>\n<p>Por otro lado, desde una perspectiva simbólica, la transformación puede representar procesos más amplios como el crecimiento personal, la pérdida de la inocencia o la adaptación a nuevas realidades. En este sentido, Northrop Frye señala que los textos literarios suelen seguir patrones arquetípicos en los que los personajes atraviesan cambios significativos que reflejan experiencias humanas universales (Frye, 1957).</p>\n<p>En un ensayo comparativo, el concepto de transformación permite analizar cómo diferentes autores representan el cambio y qué significado le otorgan. Comparar estos procesos ayuda a identificar similitudes y diferencias en la construcción de los personajes, los conflictos y los mensajes de las obras, favoreciendo una interpretación crítica y profunda.</p>\n<h4>Apa:</h4>\n<p>Barthes, R. (1975). S/Z. París: Seuil. Bakhtin, M. (1981). The Dialogic Imagination. University of Texas Press. Eagleton, T. (2008). Literary Theory: An Introduction. University of Minnesota Press. Forster, E. M. (1927). Aspects of the Novel. Edward Arnold. Genette, G. (1980). Narrative Discourse: An Essay in Method. Cornell University Press.</p>\n<p>Esquema previo:</p>\n<h4>Párrafo 1: Introducción</h4>\n<h4>Párrafo 2: Semejanzas</h4>\n<h4>Párrafo 3: Diferencias</h4>\n<h4>Conclusión</h4>\n<p>Ensayo comparativo La literatura permite analizar cómo los personajes cambian a partir de su relación con el entorno en el que se desarrollan. En obras como Alicia en el país de las maravillas (Tim Burton, 2010), perteneciente a la fantasía surrealista, y Los juegos del hambre (Suzanne Collins, 2008), del género distópico, se observa el concepto de transformación en sus protagonistas. Ambas narran historias donde los personajes atraviesan cambios importantes en relación con el espacio que habitan. Este ensayo tiene como</p>\n<h4>objetivo comparar y contrastar cómo la transformación construye a los</h4>\n<h4>personajes a través del espacio en ambas obras. De esta manera, se busca</h4>\n<p>interpretar cómo el entorno influye en el desarrollo de los personajes y en el significado de sus cambios.</p>\n<p>Ambas obras muestran que la transformación de los personajes está directamente relacionada con el espacio en el que se desarrollan. En Alicia en el país de las maravillas y Los juegos del hambre, los entornos obligan a los protagonistas a cambiar su forma de pensar y actuar. Esto se puede entender a partir del concepto de cronotopo, donde el espacio influye en la evolución del personaje (Mikhail Bakhtin, 1981). Tanto Alicia como Katniss evolucionan debido a los retos que enfrentan en sus respectivos mundos, lo que demuestra que el entorno es clave para la construcción del personaje. En mi opinión, esta semejanza evidencia que, sin importar el tipo de historia, el espacio siempre impulsa el cambio en los personajes.</p>\n<p>Sin embargo, la manera en que ocurre la transformación es distinta en cada obra debido al tipo de espacio que rodea a los personajes. En el caso de Alicia, su transformación es interna y simbólica, ya que el espacio fantástico refleja su proceso de identidad, mientras que Katniss cambia de manera externa al enfrentarse a un sistema opresivo que la obliga a sobrevivir. Según E. M. Forster (1927), los personajes “redondos” evolucionan a lo largo de la historia, pero esta evolución depende del contexto en el que se encuentran. Esto demuestra que Alicia se transforma a través de la reflexión y el cuestionamiento, mientras que Katniss lo hace a través de la acción y la</p>\n<p>adaptación. Personalmente, considero que esta diferencia hace que el cambio de Katniss sea más realista, mientras que el de Alicia es más simbólico.</p>\n<p>Las tesis que se presentaron en este texto fueron que, aunque ambas obras muestran que el espacio influye en la transformación de los personajes, la forma en que este cambio ocurre es diferente en cada caso. Por un lado, Alicia experimenta una transformación interna dentro de un espacio simbólico, mientras que Katniss se transforma en respuesta a un entorno social opresivo. Esto permite comprender que la relación entre transformación, personajes y espacio varía según el tipo de narrativa. Finalmente, el análisis comparativo demuestra que el espacio no solo funciona como escenario, sino como un elemento clave en la construcción del significado de la obra.</p>\n<h4>Referencias (APA)</h4>\n<p>Bakhtin, M. (1981). The Dialogic Imagination. University of Texas Press. Barthes, R. (1975). S/Z. Seuil. Eagleton, T. (2008). Literary Theory: An Introduction. University of Minnesota Press. Forster, E. M. (1927). Aspects of the Novel. Edward Arnold. Frye, N. (1957). Anatomy of Criticism. Princeton University Press. Todorov, T. (1971). The Poetics of Prose. Cornell University Press.</p>",
+    "a8": "<h4>Texto completo</h4>\n<p>: Lengua y Literatura — Prueba 2 | Ensayo Comparativo</p>\n<h4>Introducción</h4>\n<p>El mago de Oz fue escrita por Lyman Frank Baum en el año 1900. Se trata de la historia de Dorothy, una niña que, arrastrada por un tornado desde Kansas hasta el mágico mundo de Oz, emprende un viaje para regresar a casa acompañada de personajes que buscan aquello que sienten que les falta. En esta obra se aborda el concepto clave de la transformación ya que Dorothy parte sin conciencia de sus propias capacidades y, a lo largo del recorrido por Oz, descubre que el valor, la inteligencia y el amor que buscaba en el exterior residían en ella desde el comienzo. Alicia en el país de las maravillas fue dirigida por Tim Burton en el año 2010. Se trata de una reinterpretación del clásico de Lewis Carroll en la que Alicia, ahora de diecinueve años, regresa al País de las Maravillas sin recordarlo, para descubrir que está destinada a enfrentar a la Reina Roja y restaurar el orden del reino. En esta obra se aborda el concepto clave de la transformación ya que Alicia experimenta cambios físicos constantes —crece y encoge repetidamente— que funcionan como correlato externo de su proceso interior de reconocimiento de identidad y de asunción de su propio destino. Ambas obras comparten una estructura de viaje iniciático en la que el espacio fantástico no es un mero escenario, sino el motor de la transformación de sus protagonistas. A partir de la</p>\n<h4>pregunta ¿de qué manera el espacio fantástico funciona como detonador de la transformación</h4>\n<p>interna de los personajes en El mago de Oz y Alicia en el país de las maravillas?, este ensayo argumenta que los mundos fantásticos de Oz y el País de las Maravillas operan como cronotopos activos —en el sentido de Bajtín (1989)— que someten a las protagonistas a pruebas espaciotemporales que desencadenan, paso a paso, su transformación identitaria profunda. A través del análisis del espacio literario y del desarrollo de los personajes, se evidenciarán tanto las similitudes como las diferencias en los procesos de transformación de Dorothy y Alicia.</p>\n<h4>Desarrollo</h4>\n<p>El espacio fantástico como cronotopo activo En ambas obras, el mundo fantástico actúa como cronotopo activo que genera las condiciones espaciotemporales imprescindibles para que se produzca la transformación interna de las protagonistas. Siguiendo a Bajtín (1989), el cronotopo no es únicamente el lugar donde ocurren los hechos, sino la categoría que condiciona toda la acción narrativa; el espacio y el tiempo son inseparables y determinan quién puede llegar a ser el personaje. Sin el viaje a un</p>\n<p>mundo radicalmente distinto, ninguna de las dos protagonistas se vería forzada a cuestionar sus certezas previas ni a descubrir dimensiones ocultas de sí misma. Bachelard (2000), por su parte, señala que los espacios imaginarios poseen la capacidad de provocar experiencias de extrañamiento que abren la puerta a la transformación interior profunda, y esta función se cumple con exactitud en Oz y en el País de las Maravillas, territorios cuyas leyes contradicen las del mundo conocido. En El mago de Oz, Baum (1900/2014) construye Oz como un espacio cromáticamente codificado —el camino amarillo de ladrillos, la Ciudad Esmeralda— en el que cada región impone a Dorothy una prueba distinta: valentía ante el Bosque Tenebroso, astucia frente a la bruja, perseverancia ante cada nuevo obstáculo del camino. El espacio no es decorativo; cada zona exige una respuesta que Dorothy descubre en sí misma al enfrentarla. En la película de Burton (2010), el País de las Maravillas —denominado aquí Underland— está representado como un mundo distorsionado y fragmentado, cuya paleta visual oscura y arquitectura inestable exterioriza el desorden identitario que Alicia vive internamente; las transformaciones físicas —los brebajes y pasteles que la hacen crecer o encoger— no son simples aventuras, sino metáforas visuales del proceso de una joven que no sabe qué tamaño ocupa en el mundo ni quién desea ser. Esta comparación revela una diferencia significativa en el funcionamiento del espacio: mientras Oz opera como un espacio de pruebas progresivas y lineales que conducen a Dorothy hacia la autoconfianza, el País de las Maravillas opera como un espacio de desorientación deliberada que fuerza a Alicia a confrontar su propia fragmentación. Los dos mecanismos son igualmente eficaces, pero el primero construye la transformación mediante la acumulación de logros, y el segundo mediante la crisis de identidad; en los dos casos se cumple la función que Bachelard (2000) atribuye a los espacios imaginarios: provocar el extrañamiento que hace posible el cambio interior. Similitudes en la transformación: el arquetipo del viaje del héroe Tanto Dorothy como Alicia siguen el esquema del viaje del héroe propuesto por Campbell (1959), lo cual revela que sus procesos de transformación comparten una estructura arquetípica común: la partida desde un estado de desequilibrio, la travesía por el mundo desconocido y el regreso transformadas. Campbell (1959) describe el monomito como una estructura universal en la que el héroe recibe una llamada a la aventura, cruza el umbral hacia un mundo desconocido, enfrenta pruebas y auxiliares, y regresa transformado a su mundo de origen; este esquema no es solo narrativo, sino identitario, pues el héroe que vuelve no es el mismo que partió porque el viaje le ha revelado aspectos de sí mismo que la vida ordinaria mantenía latentes. Desde la teoría del personaje, Forster (1983) identificaría a Dorothy y a Alicia como personajes redondos precisamente porque evolucionan de manera creíble y compleja en respuesta a las exigencias del espacio que atraviesan. Dorothy parte de Kansas en un estado de añoranza y desequilibrio —el tornado es literalmente el umbral de su aventura— y regresa habiendo comprendido que el hogar no es un lugar externo, sino un sentido de pertenencia que llevaba consigo (Baum, 1900/2014); su proceso de transformación se evidencia en la evolución de su relación con los compañeros de viaje: al comienzo los necesita como guías y al final los lidera. En la película de Burton (2010), Alicia llega al País de las Maravillas incapaz de afirmar quién es —cada personaje le pregunta &quot;¿Quién eres tú?&quot;</p>\n<p>y ella no puede responder— y parte de él habiendo aceptado su identidad y su misión; la escena final en la que regresa al mundo real y rechaza el compromiso matrimonial impuesto demuestra que ha interiorizado la transformación operada en el mundo fantástico. La coincidencia estructural entre ambas obras confirma la pertinencia del arquetipo campbelliano, y en las dos se produce la reconfiguración de la identidad narrativa que Ricoeur (1995) describe como el motor fundamental del relato: el personaje se narra a sí mismo de una manera nueva al final de la historia. Diferencias en la transformación: heroísmo funcional versus autoconocimiento existencial A pesar de las similitudes estructurales, la transformación de Dorothy y la de Alicia difieren en su naturaleza: mientras la primera es progresiva, colectiva y orientada a la acción, la segunda es discontinua, individual y orientada al autoconocimiento, y estas diferencias reflejan las decisiones estéticas e ideológicas de cada autor. Propp (1985) identificó que los personajes cumplen funciones narrativas estables dentro del relato, y esta perspectiva permite observar que Dorothy cumple su función heroica en interacción constante con otros</p>\n<h4>personajes que la dotan de recursos y la acompañan; su transformación es, en ese sentido,</h4>\n<p>relacional y colectiva. Alicia, en la película de Burton, también cuenta con auxiliares —el Sombrerero, el Gato de Cheshire—, pero su transformación central ocurre en el plano individual: nadie le puede decir quién es, y debe encontrar la respuesta sola. En El mago de Oz, Baum (1900/2014) estructura la transformación de Dorothy mediante la lógica acumulativa del cuento de hadas: cada capítulo suma una prueba superada, un aliado ganado, una capacidad descubierta, y la transformación es visible en el plano de la acción y de la conducta. En contraste, Burton (2010) utiliza recursos propios del cine fantástico contemporáneo —iluminación expresionista, morfología inestable de los espacios, cromatismo que oscila entre lo onírico y lo siniestro— para externalizar la inestabilidad interna de Alicia; sus transformaciones físicas no son aventuras lúdicas, sino manifestaciones visuales de la pregunta que estructura toda la película: ¿qué lugar ocupa Alicia en su propia vida? Esta diferencia en la naturaleza de la transformación constituye también una diferencia en el modelo de heroísmo que cada obra propone: Baum construye una heroína que se transforma actuando en el mundo; Burton construye una heroína que se transforma comprendiéndose a sí misma. Desde la perspectiva de Bachelard (2000), podría decirse que Oz es un espacio de extroversión —el personaje sale hacia afuera y allí se descubre—, mientras que el País de las Maravillas es un espacio de introversión —el personaje se ve reflejado en un mundo que le devuelve su propia imagen deformada—; ambas estrategias son narrativamente eficaces, pero apuntan a concepciones distintas de la identidad y del cambio.</p>\n<h4>Conclusión</h4>\n<p>El análisis comparativo de El mago de Oz (Baum, 1900/2014) y Alicia en el país de las maravillas (Burton, 2010) permite confirmar que, en ambas obras, el espacio fantástico funciona como el detonador imprescindible de la transformación interna de las protagonistas: sin Oz no hay Dorothy transformada; sin el País de las Maravillas no hay Alicia que se reconozca a sí misma. Los mundos fantásticos no son decorado, sino cronotopos activos en el sentido de Bajtín (1989), que condicionan toda la acción y hacen posible el cambio</p>\n<p>identitario. Las similitudes entre ambas obras son estructurales: las dos protagonistas siguen el esquema arquetípico del viaje del héroe de Campbell (1959), las dos son personajes redondos en el sentido de Forster (1983), y en las dos se produce la reconfiguración de la identidad narrativa que Ricoeur (1995) describe como el motor fundamental del relato. Sin embargo, las diferencias son igualmente reveladoras: Dorothy se transforma actuando en el mundo y junto a otros, respondiendo a la lógica funcional y acumulativa del cuento de hadas; Alicia se transforma reconociéndose a sí misma, respondiendo a la lógica existencial del cine fantástico contemporáneo. Considero que esta diferencia no solo refleja los contextos históricos y los medios de cada obra, sino dos modos distintos y complementarios de entender la transformación humana: ambas obras sostienen que el cambio requiere un espacio que lo haga posible, un viaje que lo exija y un regreso que lo confirme, y en esa convicción compartida reside, tal vez, su permanencia y su capacidad de interpelar a cualquier lector o espectador que alguna vez haya necesitado un mundo distinto para descubrir quién es.</p>\n<h4>Referencias bibliográficas</h4>\n<p>Bachelard, G. (2000). La poética del espacio (E. de Champourcin, Trad.). Fondo de Cultura Económica. (Obra original publicada en 1957) Bajtín, M. (1989). Teoría y estética de la novela (H. S. Kriúkova y V. Cazcarra, Trads.). Taurus. (Obra original publicada en 1975) Baum, L. F. (2014). El mago de Oz (M. Antonia Menini, Trad.). Alianza Editorial. (Obra original publicada en 1900) Burton, T. (Director). (2010). Alice in Wonderland [Película]. Walt Disney Pictures. Campbell, J. (1959). El héroe de las mil caras: psicoanálisis del mito (L. J. Hernández, Trad.). Fondo de Cultura Económica. (Obra original publicada en 1949) Forster, E. M. (1983). Aspectos de la novela (G. Lorenzo, Trad.). Debate. (Obra original publicada en 1927) Propp, V. (1985). Morfología del cuento (L. Ortiz, Trad.). Akal. (Obra original publicada en 1928) Ricoeur, P. (1995). Tiempo y narración III: el tiempo narrado (A. Neira, Trad.). Siglo XXI. (Obra original publicada en 1985)</p>",
+    "r1": "<h4>Reseña completa</h4><p><em>El mago de Oz</em>, de L. Frank Baum, presenta a Dorothy en un mundo fantástico donde cada espacio impulsa una parte de su crecimiento. Oz no funciona solo como escenario, sino como un recorrido de aprendizaje que revela valentía, amistad y sentido de pertenencia.</p>",
+    "r2": "<h4>Reseña completa</h4><p><em>Alice in Wonderland</em>, dirigida por Tim Burton, convierte el viaje de Alicia en un proceso de identidad. Underland funciona como un espacio visualmente extraño que refleja sus dudas y la ayuda a decidir quién quiere ser.</p>",
+    "r3": "<h4>Reseña completa</h4><p><em>Los juegos del hambre</em>, de Suzanne Collins, muestra cómo un espacio opresivo puede transformar a un personaje. La arena obliga a Katniss a sobrevivir, pero también la convierte en símbolo de resistencia.</p>"
+};
+
+  /* ---- Updated summaries and Natalia Berthier integration ---- */
+  const updatedArticleSummaries = {
+    "a1": "Este ensayo compara cómo ocurre la transformación en El Mago de Oz y Alicia en el País de las Maravillas a partir de la relación entre espacio y personajes. El análisis plantea que Dorothy vive un proceso más guiado y progresivo porque el camino amarillo y los espacios de Oz organizan su aprendizaje, mientras que Alicia experimenta una transformación más caótica e introspectiva por la inestabilidad del País de las Maravillas. El texto destaca que el espacio no funciona solo como escenario, sino como una fuerza que provoca decisiones, dudas y cambios internos. También explica el papel de los personajes secundarios en ambos relatos: en Oz acompañan y refuerzan cualidades latentes, mientras que en Alicia aumentan la confusión y el cuestionamiento de identidad.",
+    "a2": "El ensayo analiza la transformación de la perspectiva de los personajes en El Mago de Oz y Alicia en el país de las maravillas. La comparación muestra que ambas protagonistas cambian porque entran en mundos ajenos que alteran su forma de ver la realidad, pero cada proceso tiene una estructura diferente. Dorothy sigue un camino más lineal, cercano al equilibrio, ruptura y nuevo equilibrio, mientras que Alicia vive un cambio más fragmentado, ambiguo y relacionado con una crisis de identidad. El texto sostiene que la transformación no solo modifica la conducta de los personajes, sino también su manera de interpretar el mundo y de comprenderse a sí mismas.",
+    "a3": "Este ensayo estudia cómo el tiempo influye en la transformación de Alicia y Dorothy. En Alicia en el País de las Maravillas, el tiempo aparece como distorsionado, subjetivo y fragmentado, lo que refleja la incertidumbre interna del personaje y genera una transformación más introspectiva. En cambio, en El mago de Oz, el tiempo se organiza de manera lineal y permite que el cambio de Dorothy sea más claro, progresivo y fácil de seguir. A través del diálogo, el monólogo, las acciones y la representación del espacio, el ensayo demuestra que la estructura temporal no solo ordena la narración, sino que condiciona la forma en que se entiende la evolución de los personajes.",
+    "a4": "El texto compara Alicia en el país de las maravillas y Los juegos del hambre para explicar cómo la transformación construye tanto a los personajes como a los espacios. En Alicia, el espacio fantástico funciona como una proyección simbólica del mundo interior de la protagonista, por lo que su cambio se relaciona con la identidad, la confusión y el crecimiento personal. En Los juegos del hambre, el espacio de la arena es físico, hostil y opresivo, por lo que transforma a Katniss desde la supervivencia y la resistencia. El ensayo concluye que el entorno puede actuar como reflejo del interior del personaje o como fuerza externa que moldea su comportamiento.",
+    "a5": "Este ensayo analiza la relación entre transformación, personajes y espacio en Alicia en el país de las maravillas y Los juegos del hambre. La comparación muestra que ambos relatos presentan protagonistas que cambian por la influencia de su entorno, aunque de maneras distintas. Alicia atraviesa una transformación interna dentro de un espacio simbólico y fantástico, mientras que Katniss cambia por la presión de un contexto social opresivo y peligroso. El texto sostiene que el espacio no es solo un lugar donde ocurren los hechos, sino un elemento clave para entender cómo se construyen los personajes y qué significado tiene su evolución dentro de cada obra.",
+    "a6": "El ensayo compara cómo el espacio influye en la transformación de Alicia y Katniss. Wonderland se presenta como un lugar de autodescubrimiento que obliga a Alicia a desarrollar autonomía frente a lo absurdo, mientras que Panem funciona como una estructura opresiva que convierte a Katniss en una figura de resistencia. A partir de la relación entre espacio y personaje, el texto explica que ambos entornos exigen adaptación, pero producen efectos distintos: en Alicia el cambio es más interno y personal, mientras que en Katniss tiene consecuencias sociales y políticas. La conclusión confirma que el espacio actúa como catalizador del desarrollo de las protagonistas.",
+    "a7": "Este ensayo compara la transformación de los personajes a través del espacio en Alicia en el país de las maravillas y Los juegos del hambre. Ambas obras muestran que el entorno obliga a las protagonistas a cambiar su forma de pensar y actuar, pero la naturaleza de ese cambio depende del tipo de mundo que enfrentan. Alicia se transforma de manera simbólica e interna dentro de un espacio fantástico que refleja su identidad, mientras que Katniss cambia de forma más externa y realista al enfrentarse a un sistema opresivo. El texto concluye que el espacio no solo acompaña la historia, sino que construye el significado de la transformación.",
+    "a8": "Este ensayo compara El mago de Oz y Alicia en el país de las maravillas para demostrar que los mundos fantásticos funcionan como detonadores de la transformación interna de Dorothy y Alicia. Oz aparece como un espacio organizado de pruebas progresivas que guía a Dorothy hacia la autoconfianza, mientras que el País de las Maravillas funciona como un espacio de desorientación que obliga a Alicia a cuestionar su identidad. El análisis destaca tanto las similitudes del viaje iniciático como las diferencias entre una transformación colectiva y orientada a la acción, y otra más individual, introspectiva y existencial.",
+    "a9": "Este ensayo analiza la relación entre la transformación de los personajes y el espacio en Alice in Wonderland y The Hunger Games. La comparación plantea que Alicia y Katniss cambian porque entran en entornos desconocidos que alteran su percepción de la realidad y las obligan a adaptarse. Sin embargo, el espacio fantástico de Alicia produce una transformación más simbólica e introspectiva, relacionada con la búsqueda de identidad, mientras que el espacio distópico de Katniss provoca un cambio más social, estratégico y vinculado con la supervivencia. El texto concluye que el entorno narrativo es fundamental para representar crecimiento, conflicto y construcción de identidad."
+};
+  Object.keys(updatedArticleSummaries).forEach(id => {
+    if (articles[id]) articles[id].abstract = updatedArticleSummaries[id];
+  });
+  articles["a9"] = {
+    "title": "La relación entre la transformación de los personajes y el espacio en Alice in Wonderland y The Hunger Games",
+    "author": "Natalia Berthier",
+    "abstract": "Este ensayo analiza la relación entre la transformación de los personajes y el espacio en Alice in Wonderland y The Hunger Games. La comparación plantea que Alicia y Katniss cambian porque entran en entornos desconocidos que alteran su percepción de la realidad y las obligan a adaptarse. Sin embargo, el espacio fantástico de Alicia produce una transformación más simbólica e introspectiva, relacionada con la búsqueda de identidad, mientras que el espacio distópico de Katniss provoca un cambio más social, estratégico y vinculado con la supervivencia. El texto concluye que el entorno narrativo es fundamental para representar crecimiento, conflicto y construcción de identidad.",
+    "keywords": [
+        "transformación",
+        "espacio",
+        "personajes",
+        "Alicia",
+        "Katniss",
+        "análisis comparativo"
+    ]
+};
+  fullTexts["a9"] = "<h4>Ensayo comparativo</h4>\n<h4>Introducción</h4>\n<p>En este ensayo se analizará cómo se relaciona la transformación de los personajes con el espacio en Alice in Wonderland de Tim Burton (2010) y The Hunger Games de Suzanne Collins (2008), obras pertenecientes a los géneros fantástico y distópico respectivamente. Ambas narrativas presentan protagonistas que atraviesan espacios desconocidos que modifican su percepción de la realidad y provocan cambios emocionales y psicológicos importantes. A partir de la variable conceptual de la transformación y las variables teóricas de espacio y personajes, es posible interpretar cómo el entorno influye directamente en la evolución de la identidad de Alicia y Katniss. Por ello, el objetivo de este ensayo es comparar y contrastar cómo la relación entre los personajes y el espacio determina su transformación dentro de ambas obras.</p>\n<h4>Párrafo 1</h4>\n<p>Ambas obras coinciden en que el espacio funciona como un elemento que impulsa la transformación emocional y psicológica de las protagonistas. Tanto Alicia como Katniss ingresan a entornos desconocidos que rompen con la estabilidad de sus vidas anteriores y las obligan a desarrollar nuevas formas de comprender el mundo que las rodea. Esta idea puede relacionarse con Joseph Campbell, quien explica en The Hero with a Thousand Faces (1949) que el protagonista atraviesa una serie de desafíos que modifican su identidad y le permiten evolucionar a partir de la experiencia. En este sentido, considero que tanto el País de las Maravillas como la arena de los Juegos del Hambre representan espacios de aprendizaje que transforman la percepción, fortaleza y madurez de las protagonistas.</p>\n<h4>Párrafo 2</h4>\n<p>Sin embargo, ambas obras difieren en la manera en que el espacio influye en la transformación de los personajes. En Alice in Wonderland el espacio fantástico se construye mediante elementos absurdos y surrealistas que reflejan la confusión interna de Alicia y su búsqueda de identidad, mientras que en The Hunger Games el espacio distópico representa violencia, control político y desigualdad social que obligan a Katniss a desarrollar una actitud de supervivencia. Esta diferencia puede explicarse mediante la teoría de Mieke Bal, quien señala que el espacio narrativo participa activamente en la construcción del significado y en la evolución psicológica de los personajes. Desde una perspectiva crítica, esto demuestra que el espacio fantástico en Alicia favorece una transformación más introspectiva y simbólica, mientras que el espacio distópico en Katniss provoca un cambio más social, estratégico y relacionado con la resistencia.</p>\n<h4>Conclusión</h4>\n<p>Las tesis propuestas en este ensayo fueron correctas porque se comprobó que el espacio influye directamente en la transformación de los personajes dentro de ambas obras. A través del análisis de las variables de transformación, espacio y personajes, se identificó que Alicia y Katniss modifican su identidad, emociones y percepción de la realidad debido a las experiencias que enfrentan dentro de sus respectivos entornos. Además, se concluyó que aunque ambas protagonistas atraviesan procesos de evolución similares, la naturaleza del espacio determina que sus cambios ocurran de maneras diferentes: uno desde el descubrimiento personal y otro desde la supervivencia y la resistencia social. En conclusión, la relación entre los personajes y el espacio permite comprender cómo la literatura utiliza los entornos narrativos para representar procesos de crecimiento, conflicto y construcción de identidad.</p>";
+
+
+  function openModal(id) {
+    const art = articles[id];
+    if (!art) return;
+    document.getElementById('modal-title').textContent = art.title;
+    document.getElementById('modal-author').textContent = art.author;
+    document.getElementById('modal-abstract').textContent = art.abstract;
+    document.getElementById('modal-fulltext').innerHTML = fullTexts[id] || '<p>Texto completo en preparación.</p>';
+    const kwContainer = document.getElementById('modal-keywords');
+    kwContainer.innerHTML = (art.keywords || []).map(k => `<span class="kw-tag">${k}</span>`).join('');
+    document.getElementById('modal-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(event) {
+    if (!event || event.target === document.getElementById('modal-overlay') || event.target.classList.contains('modal-close')) {
+      document.getElementById('modal-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal({ target: document.getElementById('modal-overlay') });
+  });
+</script>
+
+<script>
+/* ===== FIX DE INTERACCIÓN: navegación y apertura de ensayos ===== */
+(function () {
+  function safeNavigate(id) {
+    if (!id) return;
+    if (typeof window.navigate === 'function') {
+      window.navigate(id);
+    } else if (typeof navigate === 'function') {
+      navigate(id);
+    } else {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('section-' + id);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('[id^="nav-"]').forEach(nav => nav.classList.remove('active'));
+      const navItem = document.getElementById('nav-' + id);
+      if (navItem) navItem.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    const navLinks = document.getElementById('nav-links');
+    if (navLinks) navLinks.classList.remove('mobile-open');
+  }
+
+  function safeOpenArticle(id) {
+    if (!id) return;
+    if (typeof window.openModal === 'function') {
+      window.openModal(id);
+    } else if (typeof openModal === 'function') {
+      openModal(id);
+    }
+  }
+
+  // Make functions available to old inline handlers too.
+  try {
+    if (typeof navigate === 'function') window.navigate = navigate;
+    if (typeof openModal === 'function') window.openModal = openModal;
+    if (typeof closeModal === 'function') window.closeModal = closeModal;
+    if (typeof toggleMenu === 'function') window.toggleMenu = toggleMenu;
+  } catch (e) {}
+
+  document.addEventListener('click', function (event) {
+    const nav = event.target.closest('[data-nav]');
+    if (nav) {
+      event.preventDefault();
+      event.stopPropagation();
+      safeNavigate(nav.getAttribute('data-nav'));
+      return;
+    }
+
+    const article = event.target.closest('[data-article-id]');
+    if (article) {
+      event.preventDefault();
+      event.stopPropagation();
+      safeOpenArticle(article.getAttribute('data-article-id'));
+      return;
+    }
+
+    const hamburger = event.target.closest('#hamburger');
+    if (hamburger) {
+      event.preventDefault();
+      const navLinks = document.getElementById('nav-links');
+      if (navLinks) navLinks.classList.toggle('mobile-open');
+    }
+  }, true);
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const article = event.target.closest('[data-article-id]');
+    if (article) {
+      event.preventDefault();
+      safeOpenArticle(article.getAttribute('data-article-id'));
+      return;
+    }
+    const nav = event.target.closest('[data-nav]');
+    if (nav) {
+      event.preventDefault();
+      safeNavigate(nav.getAttribute('data-nav'));
+    }
+  });
+
+  window.addEventListener('hashchange', function () {
+    const id = (location.hash || '').replace('#', '');
+    if (id && document.getElementById('section-' + id)) safeNavigate(id);
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const id = (location.hash || '').replace('#', '');
+    if (id && document.getElementById('section-' + id)) safeNavigate(id);
+  });
+})();
+</script>
+</body>
+</html>
